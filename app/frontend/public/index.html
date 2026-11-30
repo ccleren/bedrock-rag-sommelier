@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envero · Vinos con criterio</title>
+  <meta name="description" content="Tienda de vinos españoles (proyecto de portfolio) con un sumiller virtual que recomienda solo vinos del catálogo y cita sus fuentes.">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="topbar">Envío gratis a partir de 60 € · Entrega en 24–48 h en península</div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#/" aria-label="Envero, ir a la portada">
+        <img src="/img/logo.svg" alt="" width="30" height="30">
+        <span class="brand__name">Envero</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#/catalogo/tinto">Tintos</a>
+        <a href="#/catalogo/blanco">Blancos</a>
+        <a href="#/catalogo/rosado">Rosados</a>
+        <a href="#/catalogo/espumoso">Espumosos</a>
+        <a href="#/catalogo/generoso">Generosos</a>
+        <a href="#/catalogo/dulce">Dulces</a>
+        <a href="#/regiones">Regiones</a>
+        <a href="#/maridajes">Maridajes</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-button" id="search-toggle" aria-label="Buscar vinos" aria-expanded="false" aria-controls="search-bar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="cart-button" id="cart-open" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span>Cesta (<span id="cart-count">0</span>)</span>
+        </button>
+      </div>
+    </div>
+
+    <form class="search-bar" id="search-bar" role="search" hidden>
+      <div class="container search-bar__inner">
+        <label class="visually-hidden" for="search-input">Buscar en el catálogo</label>
+        <input id="search-input" type="search" maxlength="100" autocomplete="off" placeholder="Busca por vino, bodega, uva, D.O. o plato…">
+        <button type="submit" class="button button--dark">Buscar</button>
+      </div>
+    </form>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div id="view"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span class="site-footer__brand">Envero</span>
+      <span>Venta solo a mayores de 18 años · Bebe con moderación</span>
+      <span>Proyecto de portfolio · Tienda, bodegas y vinos ficticios</span>
+    </div>
+  </footer>
+
+  <button type="button" class="fab" id="chat-fab" aria-haspopup="dialog">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8l-1 8a3 3 0 0 1-6 0z"/><path d="M12 13v8M8 21h8"/></svg>
+    Sumiller
+  </button>
+
+  <!-- Panel del sumiller -->
+  <dialog class="drawer chat" id="chat" aria-labelledby="chat-title">
+    <div class="drawer__header">
+      <div class="drawer__heading">
+        <h2 class="drawer__title" id="chat-title">El sumiller de Envero</h2>
+        <span class="drawer__subtitle">Recomienda solo vinos de nuestro catálogo</span>
+      </div>
+      <button type="button" class="icon-button" data-close aria-label="Cerrar el sumiller">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="chat__log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="chat__context" id="chat-context" hidden></div>
+    <form class="chat__form" id="chat-form">
+      <label class="visually-hidden" for="chat-input">Escribe tu pregunta</label>
+      <input id="chat-input" type="text" autocomplete="off" maxlength="500" placeholder="Pregunta por un vino, un plato o un precio…">
+      <button type="submit" class="button button--accent">Enviar</button>
+    </form>
+    <p class="chat__disclaimer">Recomienda solo vinos de nuestro catálogo. Es un asistente automático y puede equivocarse.</p>
+  </dialog>
+
+  <!-- Cesta (demo) -->
+  <dialog class="drawer cart" id="cart" aria-labelledby="cart-title">
+    <div class="drawer__header">
+      <div class="drawer__heading">
+        <h2 class="drawer__title" id="cart-title">Tu cesta</h2>
+      </div>
+      <button type="button" class="icon-button" data-close aria-label="Cerrar la cesta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart__body" id="cart-body"></div>
+    <div class="cart__footer">
+      <p class="notice" role="note">Tienda de demostración: la compra no está habilitada.</p>
+      <button type="button" class="button button--accent button--block" disabled>Finalizar compra</button>
+    </div>
+  </dialog>
+
+  <!-- Verificación de edad -->
+  <dialog class="modal age-gate" id="age-gate" aria-labelledby="age-title" aria-describedby="age-text">
+    <img src="/img/logo.svg" alt="" width="40" height="40">
+    <h2 class="modal__title" id="age-title">¿Eres mayor de 18 años?</h2>
+    <p id="age-text">Para entrar en Envero tienes que tener la edad legal para comprar bebidas alcohólicas.</p>
+    <div class="modal__actions" id="age-actions">
+      <button type="button" class="button button--accent" id="age-yes">Sí, entrar</button>
+      <button type="button" class="button button--outline" id="age-no">No</button>
+    </div>
+    <p class="age-gate__denied" id="age-denied" hidden>Lo sentimos: solo pueden acceder a Envero las personas mayores de 18 años.</p>
+  </dialog>
+</body>
+</html>

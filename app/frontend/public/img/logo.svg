@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" role="img" aria-label="Envero">
+  <title>Envero</title>
+  <!-- Racimo en envero: uvas verdes arriba, moradas y burdeos abajo -->
+  <path d="M15 1.5c0 2 .8 3 2.4 3.6" fill="none" stroke="#57534e" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="11" cy="9" r="4" fill="#8a9a4b"/>
+  <circle cx="19" cy="9" r="4" fill="#8a9a4b"/>
+  <circle cx="7" cy="15" r="4" fill="#8a9a4b"/>
+  <circle cx="15" cy="15" r="4" fill="#9b6b8f"/>
+  <circle cx="23" cy="15" r="4" fill="#6d1f2f"/>
+  <circle cx="11" cy="21" r="4" fill="#6d1f2f"/>
+  <circle cx="19" cy="21" r="4" fill="#6d1f2f"/>
+  <circle cx="15" cy="27" r="3" fill="#6d1f2f"/>
+</svg>
