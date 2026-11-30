@@ -1,0 +1,7 @@
+# Finales de línea LF en todo el repo (los scripts bash se ejecutan en Linux/contenedores)
+* text=auto eol=lf
+
+*.woff2 binary
+*.webp  binary
+*.png   binary
+*.jpg   binary
