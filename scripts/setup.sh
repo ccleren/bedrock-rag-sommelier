@@ -150,3 +150,17 @@ ok "Contenedores en marcha y sanos"
 printf '\n%sListo.%s Abre %shttp://localhost:8080%s\n' "${C_GREEN}${C_BOLD}" "${C_RESET}" "${C_BOLD}" "${C_RESET}"
 info "Logs del backend: docker compose logs -f backend"
 info "Con SSO, si caduca la sesión: aws sso login --profile $ADMIN_PROFILE"
+
+# Variables del repositorio para los workflows (no son secretos).
+printf '\n%sGitHub Actions%s — variables del repositorio (con la CLI gh, desde la raíz del repo):\n' "${C_BOLD}" "${C_RESET}"
+cat <<EOF
+  gh variable set AWS_REGION --body "$REGION"
+  gh variable set TF_STATE_BUCKET --body "$STATE_BUCKET"
+  gh variable set AWS_TF_PLAN_ROLE_ARN --body "$(tf_output gha_terraform_plan_role_arn)"
+  gh variable set AWS_KB_SYNC_ROLE_ARN --body "$(tf_output gha_kb_sync_role_arn)"
+  gh variable set KNOWLEDGE_BASE_ID --body "$KB_ID"
+  gh variable set DATA_SOURCE_ID --body "$(tf_output data_source_id)"
+  gh variable set DOCS_BUCKET --body "$(tf_output docs_bucket_name)"
+  gh variable set APP_TRUSTED_PRINCIPAL_ARNS --body '$(terraform -chdir="$TF_DEV_DIR" output -json app_trusted_principal_arns)'
+  gh secret set BUDGET_EMAIL   # pega tu email cuando lo pida
+EOF

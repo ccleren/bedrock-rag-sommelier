@@ -1,0 +1,56 @@
+name: Sync de la base de conocimiento
+
+# Al cambiar knowledge-base/ en main: valida, sincroniza con S3 y lanza la
+# ingesta de la Knowledge Base, esperando a que termine (COMPLETE o FAILED).
+#
+# Variables del repositorio: AWS_REGION, AWS_KB_SYNC_ROLE_ARN,
+# KNOWLEDGE_BASE_ID, DATA_SOURCE_ID y DOCS_BUCKET (outputs de Terraform).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "knowledge-base/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# Una ingesta cada vez: Bedrock no admite dos ingestion jobs a la vez en el mismo data source.
+concurrency:
+  group: kb-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: sync-kb.sh
+    runs-on: ubuntu-latest
+    # La infraestructura es de demostración y se destruye a voluntad: sin
+    # variables configuradas, el job se omite en lugar de fallar.
+    if: vars.AWS_KB_SYNC_ROLE_ARN != '' && vars.KNOWLEDGE_BASE_ID != ''
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PyYAML
+        run: pip install pyyaml
+
+      - name: Credenciales AWS (OIDC, rol gha-kb-sync)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_KB_SYNC_ROLE_ARN }}
+          role-session-name: gha-kb-sync-${{ github.run_id }}
+          aws-region: ${{ vars.AWS_REGION || 'eu-west-1' }}
+
+      - name: Sincronizar e ingerir
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-1' }}
+          KNOWLEDGE_BASE_ID: ${{ vars.KNOWLEDGE_BASE_ID }}
+          DATA_SOURCE_ID: ${{ vars.DATA_SOURCE_ID }}
+          DOCS_BUCKET: ${{ vars.DOCS_BUCKET }}
+        run: ./scripts/sync-kb.sh

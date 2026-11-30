@@ -25,6 +25,12 @@ output "generation_model_arn" {
   value = module.app_access.generation_model_arn
 }
 
+# En CI, terraform plan se ejecuta con otro rol: pasa este valor en la variable
+# APP_TRUSTED_PRINCIPAL_ARNS del repo para que el plan no proponga cambiar la confianza.
+output "app_trusted_principal_arns" {
+  value = module.app_access.trusted_principal_arns
+}
+
 output "gha_kb_sync_role_arn" {
   value = module.github_oidc.kb_sync_role_arn
 }

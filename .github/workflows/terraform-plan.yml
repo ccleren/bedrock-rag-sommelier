@@ -1,0 +1,116 @@
+name: Terraform plan
+
+# Plan de solo lectura en cada PR que toque infra/. El apply NO se automatiza:
+# se ejecuta en local con scripts/setup.sh (ver docs/decisions.md).
+#
+# Variables del repositorio (Settings › Secrets and variables › Actions › Variables):
+#   AWS_REGION, AWS_TF_PLAN_ROLE_ARN, TF_STATE_BUCKET, APP_TRUSTED_PRINCIPAL_ARNS
+# Secreto: BUDGET_EMAIL (no es secreto técnico, pero es un dato personal).
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/terraform-plan.yml"
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: terraform-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: terraform plan (dev)
+    runs-on: ubuntu-latest
+    # Sin AWS configurado (o en PRs desde forks, sin OIDC) el job se omite.
+    if: vars.AWS_TF_PLAN_ROLE_ARN != '' && github.event.pull_request.head.repo.full_name == github.repository
+    defaults:
+      run:
+        working-directory: infra/environments/dev
+    env:
+      TF_IN_AUTOMATION: "1"
+      TF_INPUT: "0"
+      TF_VAR_region: ${{ vars.AWS_REGION || 'eu-west-1' }}
+      TF_VAR_github_owner: ${{ github.repository_owner }}
+      TF_VAR_github_repo: ${{ github.event.repository.name }}
+      TF_VAR_tf_state_bucket: ${{ vars.TF_STATE_BUCKET }}
+      TF_VAR_budget_email: ${{ secrets.BUDGET_EMAIL }}
+      TF_VAR_app_trusted_principal_arns: ${{ vars.APP_TRUSTED_PRINCIPAL_ARNS || '[]' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Credenciales AWS (OIDC, rol de solo lectura)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_TF_PLAN_ROLE_ARN }}
+          role-session-name: gha-terraform-plan-${{ github.run_id }}
+          aws-region: ${{ vars.AWS_REGION || 'eu-west-1' }}
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.1"
+          terraform_wrapper: false
+
+      - name: terraform init
+        run: |
+          terraform init \
+            -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" \
+            -backend-config="region=${{ vars.AWS_REGION || 'eu-west-1' }}"
+
+      - name: terraform plan
+        id: plan
+        run: |
+          set +e
+          terraform plan -no-color -detailed-exitcode -out=tfplan > plan.txt 2>&1
+          code=$?
+          set -e
+          cat plan.txt
+          echo "exitcode=$code" >> "$GITHUB_OUTPUT"
+          # 0 = sin cambios, 2 = con cambios; cualquier otro valor es un error.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+
+      - name: Comentar el plan en la PR
+        if: always() && steps.plan.outcome != 'skipped'
+        uses: actions/github-script@v9
+        env:
+          PLAN_EXITCODE: ${{ steps.plan.outputs.exitcode }}
+        with:
+          script: |
+            const fs = require("fs");
+            const marker = "<!-- terraform-plan-dev -->";
+            let plan = "";
+            try {
+              plan = fs.readFileSync("infra/environments/dev/plan.txt", "utf8");
+            } catch {
+              plan = "No se ha generado el plan (revisa los logs del job).";
+            }
+            const max = 60000;
+            if (plan.length > max) plan = "…(recortado)…\n" + plan.slice(-max);
+            const code = process.env.PLAN_EXITCODE;
+            const status = code === "0" ? "✅ Sin cambios" : code === "2" ? "📝 Con cambios" : "❌ Error";
+            const body = [
+              marker,
+              `### Terraform plan · entorno dev — ${status}`,
+              "",
+              "<details><summary>Ver el plan</summary>",
+              "",
+              "```",
+              plan,
+              "```",
+              "</details>",
+              "",
+              `_Commit ${context.payload.pull_request.head.sha.slice(0, 7)} · el apply se hace en local con scripts/setup.sh._`,
+            ].join("\n");
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find((c) => c.body && c.body.includes(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
