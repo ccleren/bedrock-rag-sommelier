@@ -1,0 +1,52 @@
+# Envero · ejecución local "de producción".
+# Para desarrollo: cp docker-compose.override.yml.example docker-compose.override.yml
+
+services:
+  backend:
+    build:
+      context: ./app/backend
+    image: envero-sommelier-backend:local
+    # Sin puertos publicados: solo es accesible desde nginx por la red interna.
+    env_file:
+      # Lo genera scripts/setup.sh a partir de los outputs de Terraform. Si falta,
+      # la app arranca igual y /api/chat responde 503 con un mensaje claro.
+      - path: .env
+        required: false
+    environment:
+      KB_DIR: /app/knowledge-base
+    volumes:
+      # Credenciales: el perfil de AWS (AWS_PROFILE en .env) asume el rol
+      # app-runtime. Con SSO, ejecuta antes `aws sso login` en el host.
+      - ${HOME}/.aws:/home/app/.aws:ro
+      # Única fuente de verdad del catálogo.
+      - ./knowledge-base:/app/knowledge-base:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - envero
+
+  frontend:
+    build:
+      context: ./app/frontend
+    image: envero-sommelier-frontend:local
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    networks:
+      - envero
+
+networks:
+  envero:
+    driver: bridge

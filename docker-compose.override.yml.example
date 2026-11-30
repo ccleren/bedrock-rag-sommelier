@@ -1,0 +1,31 @@
+# Override de DESARROLLO. Para usarlo:
+#   cp docker-compose.override.yml.example docker-compose.override.yml
+#   docker compose up --build
+# (docker-compose.override.yml está en .gitignore)
+
+services:
+  backend:
+    # Código montado + recarga automática + backend publicado en el host.
+    command:
+      - uvicorn
+      - sommelier_api.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+      - --reload-dir
+      - /app/src
+    environment:
+      PYTHONPATH: /app/src
+      ENABLE_DOCS: "true" # documentación en http://localhost:8000/api/docs
+      LOG_LEVEL: DEBUG
+    volumes:
+      - ./app/backend/src:/app/src:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    # HTML/CSS/JS montados: basta con recargar el navegador.
+    volumes:
+      - ./app/frontend/public:/usr/share/nginx/html:ro

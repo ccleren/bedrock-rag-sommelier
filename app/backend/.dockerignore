@@ -1,0 +1,20 @@
+# Solo entra en la imagen lo que necesita el Dockerfile (requirements, pyproject, src).
+.env
+.env.*
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+build
+dist
+tests
+Dockerfile
+.dockerignore
