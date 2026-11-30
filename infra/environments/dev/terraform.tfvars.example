@@ -1,0 +1,25 @@
+# Copia a terraform.tfvars (está en .gitignore) y rellena los valores.
+
+region = "eu-west-1"
+
+# Avisos de AWS Budgets al 50 %, 80 % y 100 % del límite.
+budget_email     = "tu-correo@example.com"
+budget_limit_usd = 5
+
+# Repositorio de GitHub para los roles OIDC.
+github_owner = "tu-usuario-de-github"
+github_repo  = "bedrock-rag-sommelier"
+
+# Si la cuenta ya tiene el proveedor OIDC de GitHub (solo puede haber uno):
+# create_github_oidc_provider       = false
+# existing_github_oidc_provider_arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+
+# Bucket del estado (output state_bucket_name de infra/bootstrap).
+tf_state_bucket = "envero-sommelier-tfstate-0a1b2c3d"
+
+# Modelos (valores por defecto; verificar con aws bedrock list-inference-profiles).
+# embedding_model_id              = "amazon.titan-embed-text-v2:0"
+# generation_inference_profile_id = "eu.amazon.nova-lite-v1:0"
+
+# Quién puede asumir el rol app-runtime (vacío = quien ejecuta Terraform).
+# app_trusted_principal_arns = ["arn:aws:iam::123456789012:role/mi-rol"]

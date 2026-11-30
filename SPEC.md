@@ -64,7 +64,7 @@ Puntos clave:
 | Backend | Python 3.12 + FastAPI + uvicorn + boto3. |
 | Frontend | HTML + CSS + JS sin framework ni build, servido por nginx. Fuentes Fraunces + Inter **autoalojadas**. |
 | Ejecución | `docker-compose` en local. **No se despliega la app en AWS** (fuera de alcance). |
-| IaC | Terraform ≥ 1.6, provider `hashicorp/aws` **≥ 6.27.0** (primera versión con S3 Vectors + Knowledge Base). |
+| IaC | Terraform **≥ 1.10** (bloqueo nativo del estado en S3), provider `hashicorp/aws` **≥ 6.27.0** (primera versión con S3 Vectors + Knowledge Base). |
 | Credenciales | Ninguna clave estática. Local: perfil de AWS CLI/SSO que asume un rol de ejecución. CI: OIDC. |
 
 ---
@@ -139,7 +139,7 @@ bedrock-rag-sommelier/
 │   ├── store/                      # políticas y FAQ de la tienda
 │   └── README.md                   # formato, cómo añadir un vino, fuentes consultadas
 ├── infra/
-│   ├── bootstrap/                  # bucket de estado + tabla DynamoDB de locking
+│   ├── bootstrap/                  # bucket de estado (bloqueo nativo de S3)
 │   ├── environments/
 │   │   └── dev/
 │   │       ├── main.tf
@@ -269,7 +269,7 @@ Cada documento tiene su sidecar `<fichero>.md.metadata.json`, **generado** desde
 ## 6. Infraestructura (Terraform)
 
 Convenciones comunes a todos los proyectos del portfolio:
-- Estado remoto en S3 con bloqueo en DynamoDB, creado por `infra/bootstrap/` (estado local solo en el bootstrap).
+- Estado remoto en S3 con **bloqueo nativo de S3** (`use_lockfile`), creado por `infra/bootstrap/` (estado local solo en el bootstrap). El bloqueo con DynamoDB está obsoleto desde Terraform 1.11.
 - Estructura `environments/` + `modules/`.
 - `terraform.tfvars.example` con valores de ejemplo; el `terraform.tfvars` real está en `.gitignore`.
 - Etiquetas por defecto en el provider: `Project = bedrock-rag-sommelier`, `Environment = dev`, `ManagedBy = terraform`.
@@ -534,7 +534,7 @@ Autenticación en AWS **solo** con OIDC. Los ARNs de los roles y los ids van en 
 | S3 documentos | Céntimos |
 | Embeddings Titan V2 (ingestas de ~60 documentos) | Céntimos por ingesta |
 | Nova Lite (cientos de preguntas) | Céntimos a pocos dólares |
-| DynamoDB del lock (bajo demanda) | ~0 |
+| Bloqueo del estado (fichero .tflock en S3) | ~0 |
 | **Total esperado** | **< 1–2 USD/mes**; alarma de presupuesto en 5 USD |
 
 Sin costes fijos por hora: no hay OpenSearch Serverless, ni ALB, ni NAT, ni instancias. Hay que explicarlo en el README, porque es uno de los argumentos del proyecto.

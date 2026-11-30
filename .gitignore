@@ -15,6 +15,7 @@ crash.log
 crash.*.log
 terraform.tfvars
 *.auto.tfvars
+backend.hcl
 override.tf
 override.tf.json
 *_override.tf

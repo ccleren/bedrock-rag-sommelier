@@ -1,0 +1,4 @@
+# Copia a backend.hcl con los valores del output del bootstrap:
+#   terraform -chdir=infra/bootstrap output -raw backend_hcl > infra/environments/dev/backend.hcl
+bucket = "envero-sommelier-tfstate-0a1b2c3d"
+region = "eu-west-1"
