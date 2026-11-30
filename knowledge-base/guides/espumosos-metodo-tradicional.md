@@ -3,40 +3,34 @@ id: espumosos-metodo-tradicional
 doc_type: guide
 title: "Espumosos: método tradicional y niveles de azúcar"
 category: espumosos
-summary: "Cómo se hacen las burbujas del cava y qué significan brut nature, extra brut, brut, seco o semiseco."
+summary: "Cómo se hacen las burbujas del cava y qué significan brut nature, extra brut, brut o semiseco."
 updated: 2026-11-30
 ---
 
 # Espumosos: método tradicional y niveles de azúcar
 
-## El método tradicional
-Es el método del cava, del Clàssic Penedès y del champagne. La clave es que **la segunda fermentación ocurre dentro de la botella** que llega al consumidor.
+## Cómo se hacen las burbujas (método tradicional)
+Es el método del cava y del champagne.
+1. Se elabora un **vino base**, normalmente blanco.
+2. Se embotella con un poco de azúcar y levaduras, y se cierra con una chapa.
+3. Dentro de la botella hay una **segunda fermentación**: las levaduras producen gas, que se queda en el vino. Así nacen las burbujas.
+4. Las botellas reposan tumbadas durante meses o años junto a las levaduras (las **lías**), que aportan aromas de pan y bollería.
+5. Se llevan los restos de levadura al cuello de la botella, se congela el cuello y se abre la botella para expulsarlos (el **degüelle**).
+6. Se rellena la botella, a veces con algo de azúcar, y se pone el tapón definitivo.
 
-1. **Vino base**: se elabora un vino blanco (o rosado) tranquilo, de acidez alta y graduación moderada.
-2. **Tiraje**: se embotella el vino base con el **licor de tiraje** (azúcar y levaduras) y se cierra con un tapón provisional, normalmente una chapa.
-3. **Segunda fermentación**: las levaduras consumen el azúcar dentro de la botella. El CO₂ no puede escapar y se disuelve en el vino: así nacen las burbujas.
-4. **Crianza sobre lías**: las botellas reposan en rima, en posición horizontal, durante meses o años. Las levaduras muertas (lías) aportan aromas de pan, bollería y frutos secos, y una burbuja más fina. El tiempo mínimo define la categoría (en el cava: 9, 18, 30 o 36 meses).
-5. **Removido**: las botellas se giran y se inclinan poco a poco, boca abajo, para llevar los sedimentos al cuello. Antes se hacía a mano en pupitres; hoy se hace sobre todo con jaulas automáticas (*giropalets*).
-6. **Degüelle**: se congela el cuello de la botella y se abre. La presión expulsa el bloque de sedimentos.
-7. **Licor de expedición**: se rellena la botella. La cantidad de azúcar que se añade en esta fase define el nivel de dulzor final (brut nature, brut…).
-8. **Taponado** definitivo con tapón de corcho y bozal.
+## Niveles de azúcar
+De más seco a más dulce:
 
-## Otros métodos
-- **Granvás o Charmat**: la segunda fermentación se hace en grandes depósitos cerrados. Es más rápido y conserva los aromas primarios de la uva. Es el método del prosecco, por ejemplo.
-- **Método ancestral**: el vino se embotella antes de terminar la primera fermentación, que acaba dentro de la botella. Es el método de los *pét-nat*.
-
-## Niveles de azúcar (normativa europea)
-| Mención | Azúcar residual |
+| Etiqueta | Cómo es |
 |---|---|
-| **Brut nature** | Menos de 3 g/l, y sin azúcar añadido después de la segunda fermentación |
-| **Extra brut** | Entre 0 y 6 g/l |
-| **Brut** | Menos de 12 g/l |
-| **Extra seco** | Entre 12 y 17 g/l |
-| **Seco** | Entre 17 y 32 g/l |
-| **Semiseco** | Entre 32 y 50 g/l |
-| **Dulce** | Más de 50 g/l |
+| **Brut nature** | El más seco, sin azúcar añadido |
+| **Extra brut** | Muy seco |
+| **Brut** | Seco: el más habitual |
+| **Extra seco** / **Seco** | Con un dulzor ligero |
+| **Semiseco** | Bastante dulce, para postres |
+| **Dulce** | El más dulce |
 
-Ojo con los nombres: en los espumosos, "seco" ya tiene un dulzor perceptible. Para un espumoso realmente seco, busca brut, extra brut o brut nature.
+Ojo: en los espumosos, "seco" ya es un poco dulce. Si quieres un espumoso realmente seco, elige brut, extra brut o brut nature.
 
 ## Servicio
-Entre 6 y 8 °C para los jóvenes, y algo más (8–10 °C) para los reservas y grandes reservas, cuyos aromas de crianza se aprecian mejor sin tanto frío. Abre la botella inclinada, sujetando el tapón y girando la botella (no el tapón), sin dejar que el tapón salte. Mejor en copa de vino blanco o en copa de tulipa que en flauta estrecha: los aromas se aprecian mejor.
+Muy frío, a 6–8 °C. Los cavas de crianza larga, a 8–10 °C. Mejor en copa de vino blanco que en flauta estrecha: los aromas se aprecian más.

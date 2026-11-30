@@ -11,18 +11,13 @@ updated: 2026-11-30
 # D.O. Toro
 
 ## Dónde está
-Toro está en el sureste de la provincia de Zamora, con algunos municipios de Valladolid, a orillas del Duero y aguas abajo de Ribera del Duero y de Rueda.
+En Zamora (Castilla y León), a orillas del río Duero.
 
-## Clima y suelos
-Clima continental y seco, con poca lluvia, inviernos fríos y veranos muy calurosos y soleados. Predominan los suelos arenosos y de cantos rodados sobre arcillas. Los suelos arenosos frenaron la plaga de la filoxera, por eso la zona conserva viñas viejas plantadas en pie franco (sin injertar).
+## Clima y suelo
+Continental, seco y muy soleado. Suelos arenosos, donde se conservan muchas viñas viejas.
 
 ## Uvas
-- **Tinta de Toro**: es la adaptación local del tempranillo, de hollejo grueso y gran concentración de color. Es la base de los tintos de la denominación.
-- **Garnacha tinta**: la otra tinta tradicional, autorizada en los ensamblajes.
-- Blancas: malvasía castellana, verdejo, albillo real y moscatel de grano menudo.
+**Tinta de Toro**, que es el nombre local del tempranillo. También algo de garnacha.
 
-## Estilos típicos
-Tintos de color muy intenso, fruta negra madura, cuerpo amplio, graduación alta y taninos potentes. La crianza en barrica los redondea. También se elaboran rosados y una pequeña cantidad de blancos.
-
-## Normativa de crianza
-Según la normativa de etiquetado del Consejo Regulador, el tinto **crianza** debe envejecer al menos 24 meses, de los cuales un mínimo de 6 en barricas de roble de hasta 330 litros. Muchas bodegas superan con creces ese mínimo de barrica para domar la potencia del tinta de Toro.
+## Estilo
+Tintos muy potentes: color intenso, fruta negra madura, cuerpo amplio y graduación alta. Agradecen la crianza en barrica y el decantador.

@@ -28,7 +28,7 @@ Bodegas Mirandilla trabaja 30 hectáreas de viñedo propio en la Ribera del Duer
 **Nariz:** intensa, con fruta negra madura (ciruela, mora), regaliz, notas minerales, y tostados, café y vainilla de la barrica.
 **Boca:** potente y bien estructurado, con taninos firmes pero maduros y una acidez que le da frescura. Final largo, con recuerdos de fruta negra y torrefactos.
 
-100 % tinta del país. Crianza de 14 meses en barrica de roble francés, por encima del mínimo de 12 meses de la D.O. para un crianza, y reposo en botella hasta completar los 24 meses de envejecimiento.
+100 % tinta del país (tempranillo). Catorce meses en barrica de roble francés y el resto del tiempo en botella.
 
 ## Maridaje
 El compañero clásico del lechazo asado al estilo castellano. También del chuletón a la brasa, el solomillo, la caza y los quesos curados de oveja.

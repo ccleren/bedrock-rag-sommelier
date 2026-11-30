@@ -28,7 +28,7 @@ Bodegas Tierra Ocre tiene viñas viejas de tinta de Toro plantadas en pie franco
 **Nariz:** fruta negra madura y confitada (ciruela, mora), regaliz, chocolate negro y tostados de la barrica.
 **Boca:** amplio y potente, con taninos abundantes pero maduros. Cálido, con una acidez que lo sostiene. Final largo y sabroso.
 
-100 % tinta de Toro, la forma local del tempranillo. Crianza de 12 meses en barrica de roble francés y americano (el doble del mínimo de 6 meses de la D.O. para un crianza), y al menos un año en botella.
+100 % tinta de Toro, el nombre local del tempranillo. Doce meses en barrica de roble francés y americano y al menos un año en botella.
 
 ## Maridaje
 Para platos contundentes: guisos de carne, rabo de toro, chuletón, cordero asado, caza y quesos curados de oveja zamoranos.

@@ -29,7 +29,7 @@ Caves Can Vidaló es una masía del Alt Penedès que elabora cava solo con uva d
 **Nariz:** fruta blanca (pera, manzana), cítricos, almendra y notas de pan tostado y bollería de la crianza sobre lías.
 **Boca:** muy seco, con una burbuja cremosa e integrada y una acidez fresca. Final largo con recuerdos de frutos secos.
 
-Xarel·lo (50 %), macabeo (30 %) y parellada (20 %). Método tradicional. **Cava de Guarda Superior Reserva** con 24 meses sobre lías (el mínimo es de 18). Brut nature: sin azúcar añadido en el licor de expedición (menos de 3 g/l).
+Xarel·lo (50 %), macabeo (30 %) y parellada (20 %). Método tradicional. **Reserva** con 24 meses de crianza en botella. Brut nature: el estilo más seco, sin azúcar añadido.
 
 ## Maridaje
 Un cava gastronómico: arroz con bogavante, arroces de marisco, marisco cocido, pescados a la plancha, jamón ibérico y aperitivos salinos. Acompaña una comida entera.

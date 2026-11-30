@@ -29,7 +29,7 @@ Caves Torrent de l'Alzina es una casa de cava familiar de Sant Sadurní d'Anoia,
 **Nariz:** manzana verde, cítricos, flor blanca y un ligero recuerdo de levadura.
 **Boca:** fresco y ligero, de burbuja viva y acidez alegre. Final limpio y cítrico.
 
-Macabeo (50 %), xarel·lo (30 %) y parellada (20 %). Método tradicional. **Cava de Guarda** con 12 meses de crianza sobre lías en botella (el mínimo de la categoría es de 9). Brut, con unos 8 g/l de azúcar. Sin añada: es un ensamblaje de varias cosechas.
+Macabeo (50 %), xarel·lo (30 %) y parellada (20 %). Método tradicional, con 12 meses de crianza en botella. Brut. Sin añada: mezcla vinos de varias cosechas.
 
 ## Maridaje
 El aperitivo perfecto: frituras, croquetas, jamón, marisco, ostras, sushi, tempura y arroces. Sirve también para un brindis.

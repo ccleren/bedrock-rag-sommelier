@@ -99,10 +99,10 @@ Solo lleva textos y números, porque S3 Vectors y Bedrock Knowledge Bases no adm
 
 Las guías están redactadas con palabras propias a partir de estas fuentes. Los datos que no se han podido verificar se han dejado fuera.
 
-**Normativa general**
-- Ley 24/2003, de 10 de julio, de la Viña y del Vino (BOE-A-2003-13864), texto original y consolidado: <https://www.boe.es/buscar/act.php?id=BOE-A-2003-13864>. El artículo 3, sobre las menciones de envejecimiento, fue derogado por la Ley 6/2015.
-- Real Decreto 1363/2011 (etiquetado; menciones Noble, Añejo y Viejo): <https://www.boe.es/eli/es/rd/2011/10/07/1363/con>
-- Reglamento Delegado (UE) 2019/33, anexo III (contenido de azúcar de los espumosos): <https://eur-lex.europa.eu/eli/reg_del/2019/33>
+Las guías son deliberadamente **básicas y divulgativas**: explican lo esencial de cada zona, uva y estilo, y solo incluyen los tiempos de crianza más conocidos (Rioja, Ribera del Duero y Cava).
+
+**Normativa**
+- Reglamento Delegado (UE) 2019/33, anexo III (menciones de azúcar de los espumosos): <https://eur-lex.europa.eu/eli/reg_del/2019/33>
 
 **Consejos Reguladores y pliegos de condiciones**
 - D.O.Ca. Rioja, clasificación y crianzas: <https://riojawine.com/en/the-designation/classification/>

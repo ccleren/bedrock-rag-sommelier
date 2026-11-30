@@ -29,7 +29,7 @@ Bodegas Peñalcuervo es una bodega familiar de Rioja Alta, con viñedos en la ma
 **Nariz:** fruta roja madura (cereza, frambuesa), con notas de vainilla, coco y un fondo especiado de la crianza.
 **Boca:** sabroso y equilibrado, de taninos suaves y acidez fresca. Final medio, con recuerdo de fruta y tostados.
 
-Tempranillo (90 %) y garnacha (10 %). Crianza de 12 meses en barrica de 225 litros, y reposo en botella hasta cumplir los dos años que exige la categoría.
+Tempranillo (90 %) y garnacha (10 %). Doce meses en barrica de roble y el resto del tiempo en botella.
 
 ## Maridaje
 Un tinto versátil para el día a día: pollo asado, cordero lechal, chuletillas al sarmiento, embutidos, setas salteadas o quesos semicurados. Funciona muy bien con la cocina de cuchara de casa.
