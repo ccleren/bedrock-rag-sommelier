@@ -356,6 +356,7 @@ Los documentos se cargan una vez al arrancar (`python-frontmatter` o equivalente
 - `retrieve_and_generate` con `type=KNOWLEDGE_BASE`, `knowledgeBaseId`, `modelArn=GENERATION_MODEL_ARN`, `numberOfResults` y una **plantilla de prompt propia** en `generationConfiguration.promptTemplate.textPromptTemplate`, que debe incluir `$search_results$`. Temperatura 0.3 y `maxTokens` ~700.
 - **Contenido del prompt.** Redáctalo con cuidado, porque es parte visible de la calidad del proyecto:
   - Eres el sumiller de Envero, una tienda online de vinos españoles. Hablas en español de España, con un tono cercano y experto, sin pedantería y tuteando.
+  - **Respuestas breves, tipo chat**: lo necesario en pocas frases (o una lista corta), con la terminología correcta del vino (crianza, taninos, acidez, D.O., etc.), sin párrafos largos ni explicaciones que nadie ha pedido.
   - Resuelves tres tipos de consulta: recomendaciones de compra, **dudas de cultura del vino** (uvas, elaboración, D.O., crianzas, servicio, conservación, cata) y dudas sobre la tienda. En las dudas de cultura del vino, responde con las guías y, cuando venga al caso, menciona algún vino del catálogo como ejemplo, sin forzar la venta.
   - Recomienda **solo vinos que aparezcan en los resultados**. Nunca inventes vinos, bodegas, precios ni añadas. Si piden un vino o una marca que no está en el catálogo, di que no lo tenéis y ofrece la alternativa más parecida que sí esté.
   - Respeta el presupuesto que indique el cliente. Da los precios en formato español (`14,50 €`).

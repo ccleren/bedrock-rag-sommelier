@@ -28,7 +28,7 @@ Viñas de Peñamediana es una bodega del Somontano, cerca de Barbastro, con viñ
 **Nariz:** fruta roja y negra (frambuesa, grosella negra), un toque de pimiento asado de la cabernet, especias y vainilla.
 **Boca:** equilibrado y fresco, con taninos suaves y buena acidez. Final medio, especiado.
 
-Tempranillo (50 %), moristel (30 %) y cabernet sauvignon (20 %). Doce meses en barrica de roble francés y americano.
+Tempranillo, moristel y cabernet sauvignon, con crianza en barrica de roble.
 
 ## Maridaje
 Ternasco de Aragón, cordero al horno, pollo de corral, setas, embutidos y quesos semicurados.

@@ -28,7 +28,7 @@ Bodegas Fontecorza es una bodega familiar del Bierzo, con pequeñas parcelas de 
 **Nariz:** fruta roja y negra fresca (cereza, mora), violeta y un toque de hierbas de monte.
 **Boca:** ligero y jugoso, con una acidez viva y taninos muy finos. Final fresco y frutal.
 
-100 % mencía. Fermentación en depósito de acero inoxidable y crianza de unos meses sobre lías finas en depósito, sin madera.
+Mencía, elaborado en depósito de acero inoxidable, sin madera, para conservar toda su fruta.
 
 ## Maridaje
 Un tinto muy fácil de combinar: embutidos y botillo, pollo asado, conejo, setas, pescados azules como el atún o el bonito, pasta y pizza. Funciona con platos de pescado y de carne en la misma mesa.

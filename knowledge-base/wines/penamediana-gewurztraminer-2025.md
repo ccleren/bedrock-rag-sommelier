@@ -28,7 +28,7 @@ Viñas de Peñamediana, en el Somontano, cerca de Barbastro, cultiva la gewürzt
 **Nariz:** muy expresiva: pétalos de rosa, lichi, flor de azahar, fruta tropical y un toque de especias (jengibre).
 **Boca:** sedoso, de cuerpo medio, con una acidez que equilibra su intensidad aromática. Seco, aunque la fruta da sensación de dulzor. Final aromático.
 
-100 % gewürztraminer. Breve maceración en frío con los hollejos para extraer aromas y fermentación a baja temperatura.
+Gewürztraminer, elaborado a baja temperatura para conservar todos sus aromas.
 
 ## Maridaje
 Un gran aliado de la cocina asiática especiada (curris, platos tailandeses, comida china agridulce), de la cocina picante, del foie y de los quesos aromáticos. También funciona como aperitivo.

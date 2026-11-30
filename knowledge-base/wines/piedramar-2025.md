@@ -29,7 +29,7 @@ Adega Castro Mareiro es una pequeña bodega familiar del Val do Salnés, cerca d
 **Nariz:** cítricos (limón, pomelo), manzana verde, flor blanca y un fondo marino.
 **Boca:** fresco y vibrante, de acidez alta y un final salino y largo que pide otro bocado de marisco.
 
-100 % albariño. Fermentación a baja temperatura en depósito de acero inoxidable y tres meses sobre lías finas.
+Albariño, fermentado a baja temperatura en depósito de acero inoxidable.
 
 ## Maridaje
 Marisco cocido o a la plancha (gambas, cigalas, almejas, percebes), ostras, pescado blanco a la plancha, pulpo, arroz de marisco, sushi y sashimi.

@@ -28,7 +28,7 @@ Bodegas Lagar de la Umbría es una bodega familiar de Montilla (Córdoba). Culti
 **Nariz:** pasas, higos secos, dátiles, miel de caña, café, cacao y regaliz.
 **Boca:** muy dulce, untuoso y aterciopelado, con un final largo de pasa y torrefactos. Una nota de acidez evita que resulte empalagoso.
 
-100 % pedro ximénez asoleado. El mosto, muy rico en azúcar, se encabeza con alcohol vínico y se cría por el sistema de criaderas y soleras, con una edad media de unos cinco años.
+Pedro ximénez secado al sol, criado en botas de roble por el sistema de criaderas y soleras. Sin añada.
 
 ## Maridaje
 Postres de chocolate, helado de vainilla (sobre el helado es un clásico), frutos secos, turrón y quesos azules como el cabrales o el valdeón.

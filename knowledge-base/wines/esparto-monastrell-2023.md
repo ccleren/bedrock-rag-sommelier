@@ -28,7 +28,7 @@ Bodegas Hoya del Esparto cultiva monastrell de secano en el altiplano de Jumilla
 **Nariz:** fruta negra muy madura (ciruela, mora), higo, monte bajo (romero, tomillo) y un toque especiado de la madera.
 **Boca:** carnoso y amable, con taninos redondos y un final cálido y frutal.
 
-100 % monastrell. Cuatro meses en barrica de roble francés.
+Monastrell, con un paso corto por barrica de roble.
 
 ## Maridaje
 Tinto generoso a un precio muy amable: carnes a la brasa, hamburguesas, guisos de carne, embutidos, pizza y cocina mexicana con mole o barbacoa.

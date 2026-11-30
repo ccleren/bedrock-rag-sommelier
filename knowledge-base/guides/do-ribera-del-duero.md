@@ -4,7 +4,7 @@ doc_type: guide
 title: "D.O. Ribera del Duero"
 category: denominacion
 do: Ribera del Duero
-summary: "Tintos de tinta del país en la meseta castellana: altitud, clima extremo y crianzas largas."
+summary: "Tintos de tempranillo (tinta del país) en la meseta castellana, de clima extremo."
 updated: 2026-11-30
 ---
 
@@ -21,8 +21,3 @@ Continental y extremo: inviernos muy fríos, veranos calurosos y noches frescas.
 
 ## Estilo
 Tintos de color intenso, fruta negra, buena estructura y frescura. Hay jóvenes, "roble" (con unos meses de barrica), crianzas, reservas y grandes reservas.
-
-## Crianza en Ribera del Duero (tintos)
-- **Crianza**: 2 años de envejecimiento, al menos 1 en barrica.
-- **Reserva**: 3 años, al menos 1 en barrica.
-- **Gran reserva**: 5 años, al menos 2 en barrica.

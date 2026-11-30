@@ -28,7 +28,7 @@ Bodegas La Paramera cultiva verdejo en el sur de Valladolid, en suelos de cascaj
 **Nariz:** hierba recién cortada, hinojo, anís, manzana verde y fruta tropical suave.
 **Boca:** fresco, con buena acidez y cuerpo medio, y el ligero amargor final típico del verdejo.
 
-100 % verdejo. Fermentación a baja temperatura en depósito de acero inoxidable.
+Verdejo, fermentado a baja temperatura en depósito de acero inoxidable para conservar sus aromas.
 
 ## Maridaje
 Aperitivo, ensaladas, verduras, espárragos, pescados a la plancha, arroces de verdura o de marisco y quesos de cabra.

@@ -22,8 +22,3 @@ Mezcla de influencia atlántica (más fresca) y mediterránea (más cálida).
 
 ## Estilo
 Sobre todo tintos de tempranillo, jóvenes o con crianza en barrica de roble: fruta roja, vainilla y especias. También blancos, rosados y espumosos.
-
-## Crianza en Rioja (tintos)
-- **Crianza**: 2 años de envejecimiento, al menos 1 en barrica.
-- **Reserva**: 3 años, al menos 1 en barrica y 6 meses en botella.
-- **Gran reserva**: 5 años, al menos 2 en barrica y 2 en botella.

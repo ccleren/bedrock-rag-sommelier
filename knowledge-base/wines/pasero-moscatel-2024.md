@@ -28,7 +28,7 @@ Bodega Cuesta del Pasero es una pequeña bodega de la Axarquía malagueña. Cult
 **Nariz:** muy floral y frutal: azahar, uva moscatel fresca, albaricoque, pasas y miel.
 **Boca:** dulce pero fresco, con una acidez que equilibra el azúcar. Final largo y aromático.
 
-100 % moscatel de Alejandría, en parte sobremadurado en la cepa y en parte asoleado. **Vino naturalmente dulce**: todo su alcohol procede de la fermentación, sin encabezado.
+Moscatel de Alejandría muy madura y en parte secada al sol. Es un vino **naturalmente dulce**: su dulzor viene solo de la uva.
 
 ## Maridaje
 Postres de fruta, tarta de queso, arroz con leche, natillas, foie y quesos azules. También como postre en sí mismo.

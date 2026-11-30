@@ -29,7 +29,7 @@ Bodegas Ezkibel es una cooperativa pequeña de la Baja Montaña navarra, la zona
 **Nariz:** fresa, frambuesa, golosina de fruta roja y un toque floral.
 **Boca:** fresco, afrutado y sabroso, con buena acidez y un final de fruta roja.
 
-100 % garnacha. Elaborado por **sangrado**: tras unas horas de maceración en frío, se recoge el mosto que escurre por su propio peso, sin prensar, y fermenta a baja temperatura.
+Garnacha, elaborado por **sangrado**: se aprovecha el mosto que escurre de la uva tinta sin prensarla.
 
 ## Maridaje
 Muy versátil: paella, arroces, pasta, ensaladas, verduras a la parrilla, atún, salmón, cocina asiática suave y aperitivos.

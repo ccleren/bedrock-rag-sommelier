@@ -28,7 +28,7 @@ Adega Seixo Branco es una adega familiar del valle del Sil, en Valdeorras, con v
 **Nariz:** fruta de hueso (melocotón, albaricoque), pera, hierbas de monte y un fondo mineral de piedra mojada.
 **Boca:** con cuerpo y textura untuosa gracias a la crianza sobre lías, equilibrada por una acidez fresca. Final largo y mineral.
 
-100 % godello. Fermentación en depósito y seis meses de crianza sobre lías finas con removidos periódicos, sin madera.
+Godello, criado sobre sus lías en depósito, sin madera, lo que le da volumen y una textura untuosa.
 
 ## Maridaje
 Su volumen y su acidez lo hacen perfecto para el arroz con bogavante y los arroces caldosos de marisco. También para pescados en salsa, bacalao, rodaballo, pollo con setas y quesos de pasta blanda.

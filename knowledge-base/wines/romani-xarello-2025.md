@@ -28,7 +28,7 @@ Celler Cal Romaní es una masía del Alt Penedès que cultiva xarel·lo en viñe
 **Nariz:** pera, manzana, cítricos, hinojo y hierbas mediterráneas, con un fondo salino.
 **Boca:** fresco y sabroso, de acidez viva, con una textura agradable y un final salino.
 
-100 % xarel·lo de cultivo ecológico, como todos los vinos de la D.O. Penedès desde la añada de 2025. Fermentación en depósito y dos meses sobre lías.
+Xarel·lo de cultivo ecológico, fermentado en depósito.
 
 ## Maridaje
 Arroces de marisco y de verduras, fideuá, pescados a la plancha, calçots, escalivada, verduras a la brasa y tapas.

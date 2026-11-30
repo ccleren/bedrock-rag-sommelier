@@ -28,7 +28,7 @@ Celler Serra Fosca es un pequeño celler en el corazón del Priorat, con viñas 
 **Nariz:** fruta negra muy madura (mora, ciruela), regaliz, hierbas de monte (romero, tomillo) y el característico fondo mineral de grafito y pizarra, con notas tostadas bien integradas.
 **Boca:** concentrado, con un cuerpo amplio y taninos firmes y finos. La acidez equilibra su graduación alta. Final muy largo y mineral.
 
-Garnatxa negra (60 %) y carinyena de viñas de más de 50 años (40 %). Crianza de 14 meses en barricas de roble francés de 225 y 500 litros, y más de un año en botella.
+Garnacha y cariñena de viñas viejas, con crianza en barrica de roble francés y en botella.
 
 ## Maridaje
 Un tinto para platos potentes: caza (ciervo, jabalí), rabo de toro, carrillada guisada, carnes rojas a la brasa y quesos muy curados.

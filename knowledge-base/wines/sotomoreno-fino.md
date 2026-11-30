@@ -28,7 +28,7 @@ Bodegas Sotomoreno es una bodega de crianza de Jerez de la Frontera, con botas d
 **Nariz:** almendra, masa de pan, levadura, hierbas secas y notas salinas, con el carácter punzante de la crianza bajo velo de flor.
 **Boca:** muy seco, ligero y fresco, con una sensación salina y un final largo de almendra amarga.
 
-100 % palomino. Crianza biológica bajo velo de flor con una edad media de unos cuatro años, en una solera de cuatro criaderas. Encabezado a 15 %. Sin añada, como corresponde a un vino de solera.
+Palomino, criado bajo **velo de flor** en botas de roble por el sistema de criaderas y soleras. Sin añada, como todos los vinos de solera.
 
 ## Maridaje
 El rey del aperitivo: jamón ibérico, almendras, aceitunas, gambas, pescaíto frito, boquerones, anchoas, marisco, sushi y sashimi. También acompaña consomés y sopas.

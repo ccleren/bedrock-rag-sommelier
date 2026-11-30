@@ -29,7 +29,7 @@ Bodegas Peñalcuervo, en Rioja Alta, recupera con este vino el estilo de los bla
 **Nariz:** fruta blanca madura (pera, manzana asada), flores secas, y notas de vainilla, frutos secos y pan tostado de la barrica.
 **Boca:** amplio y cremoso, con buena acidez que lo mantiene fresco. Final largo, con recuerdos tostados.
 
-Viura (85 %) y malvasía (15 %). Fermentado en barricas de roble francés y criado en ellas sobre sus lías durante seis meses, con removidos.
+Viura y malvasía, fermentado y criado en barrica de roble sobre sus lías, lo que le da su textura cremosa.
 
 ## Maridaje
 Bacalao, merluza en salsa, rodaballo, pollo o pavo asados, lomo con setas, arroces de verduras o de pescado y quesos de pasta blanda.

@@ -29,7 +29,7 @@ Caves Torrent de l'Alzina, en Sant Sadurní d'Anoia, reserva para su gran reserv
 **Nariz:** compleja: fruta blanca madura, cítricos confitados, almendra tostada, brioche, miel y un toque especiado.
 **Boca:** seco y cremoso, con una burbuja delicada y muy integrada. Profundo y largo, con una acidez que lo mantiene vivo.
 
-Xarel·lo (60 %), macabeo (25 %) y parellada (15 %). Método tradicional. **Gran Reserva** con 48 meses de crianza en botella. Brut nature.
+Xarel·lo, macabeo y parellada, elaborado por el método tradicional. Es un **gran reserva**: ha reposado mucho tiempo en botella, lo que le da sus aromas de bollería y frutos secos. Brut nature.
 
 ## Maridaje
 Para una comida especial: mariscos nobles, arroz con bogavante, rodaballo, aves asadas, cochinillo y quesos curados. También se disfruta solo, despacio.

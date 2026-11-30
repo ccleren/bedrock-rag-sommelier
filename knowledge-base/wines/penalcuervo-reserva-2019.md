@@ -29,7 +29,7 @@ Bodegas Peñalcuervo es una bodega familiar de Rioja Alta. El reserva procede de
 **Nariz:** compleja, con fruta negra y roja madura, especias dulces (clavo, canela), cuero, tabaco y un fondo de tostados y vainilla.
 **Boca:** elegante y estructurado, de taninos pulidos y acidez viva gracias al graciano. Final largo y especiado.
 
-Tempranillo (85 %), graciano (10 %) y mazuelo (5 %). Dieciocho meses en barrica de roble y otros dieciocho en botella antes de salir a la venta.
+Tempranillo con graciano y mazuelo. Es un **reserva**: ha envejecido más tiempo en barrica y en botella que un crianza.
 
 ## Maridaje
 Pide platos con sustancia: cordero asado, chuletón, carrillada al vino tinto, caza menor o mayor y quesos curados de oveja. Es un gran vino para una comida especial.

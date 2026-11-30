@@ -19,9 +19,5 @@ Las tres clásicas son **macabeo**, **xarel·lo** y **parellada**. También se u
 ## Cómo se hace
 Siempre por **método tradicional**: la segunda fermentación, la que crea las burbujas, ocurre dentro de la botella (ver la guía de espumosos).
 
-## Tipos según el tiempo en botella
-- **Cava de Guarda**: al menos 9 meses.
-- **Reserva**: al menos 18 meses.
-- **Gran Reserva**: al menos 30 meses.
-
-Cuanto más tiempo, más aromas de pan tostado y frutos secos y más fina la burbuja.
+## Tipos
+Según el tiempo que reposa en botella, de menos a más: **Cava de Guarda**, **Reserva** y **Gran Reserva**. Cuanto más tiempo, más aromas de pan tostado y frutos secos y más fina la burbuja.

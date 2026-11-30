@@ -99,7 +99,7 @@ Solo lleva textos y números, porque S3 Vectors y Bedrock Knowledge Bases no adm
 
 Las guías están redactadas con palabras propias a partir de estas fuentes. Los datos que no se han podido verificar se han dejado fuera.
 
-Las guías son deliberadamente **básicas y divulgativas**: explican lo esencial de cada zona, uva y estilo, y solo incluyen los tiempos de crianza más conocidos (Rioja, Ribera del Duero y Cava).
+Las guías son deliberadamente **básicas y divulgativas**: explican lo esencial de cada zona, uva y estilo, y no entran en los tiempos de crianza que fija cada denominación.
 
 **Normativa**
 - Reglamento Delegado (UE) 2019/33, anexo III (menciones de azúcar de los espumosos): <https://eur-lex.europa.eu/eli/reg_del/2019/33>

@@ -28,7 +28,7 @@ Bodegas Sotomoreno, en Jerez de la Frontera, cría sus olorosos en una solera an
 **Nariz:** nuez, avellana tostada, cuero, tabaco, especias dulces y madera noble. Huele a dulce, pero no lo es.
 **Boca:** seco, con cuerpo, untuoso y cálido, con una acidez que lo alarga. Final muy largo de frutos secos y especias.
 
-100 % palomino. Crianza oxidativa en criaderas y solera, sin velo de flor, con una edad media de unos doce años. Encabezado a una graduación alta, que impide el desarrollo del velo.
+Palomino, criado sin velo de flor (crianza oxidativa) en botas de roble por el sistema de criaderas y soleras. Sin añada.
 
 ## Maridaje
 Quesos curados y viejos, guisos de carne, rabo de toro, carrillada, caza, setas y consomés. Con un plato de cuchara, sorprende.

@@ -28,7 +28,7 @@ Bodegas Hoya del Esparto, en el altiplano de Jumilla, elabora este rosado con mo
 **Nariz:** fruta roja madura (cereza, granada), con un toque floral.
 **Boca:** carnoso y afrutado, con cuerpo medio y una acidez que lo refresca. Final frutal.
 
-100 % monastrell. Breve maceración con los hollejos y fermentación a baja temperatura.
+Monastrell, con un contacto muy breve con las pieles para darle su color rosado.
 
 ## Maridaje
 Paellas y arroces de carne o verdura, embutidos, barbacoas, cocina mexicana, ensaladas y tapas de verano.
