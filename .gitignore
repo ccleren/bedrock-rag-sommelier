@@ -46,3 +46,6 @@ dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Especificación del proyecto (solo local)
+SPEC.md

@@ -223,7 +223,6 @@ bedrock-rag-sommelier/
 ├── .github/workflows/           # ci · terraform-plan · kb-sync · images
 ├── docker-compose.yml
 ├── docker-compose.override.yml.example
-├── SPEC.md                      # especificación del proyecto
 └── LICENSE
 ```
 
@@ -454,7 +453,6 @@ Es la evolución de un ejercicio de formación (un chatbot de vinos sobre Bedroc
 - [docs/architecture.md](docs/architecture.md) — diagramas de la arquitectura, del flujo de una pregunta y de la ingesta.
 - [docs/decisions.md](docs/decisions.md) — decisiones de arquitectura (ADR).
 - [knowledge-base/README.md](knowledge-base/README.md) — formato de las fichas, cómo añadir contenido y fuentes.
-- [SPEC.md](SPEC.md) — especificación completa del proyecto.
 
 ---
 
