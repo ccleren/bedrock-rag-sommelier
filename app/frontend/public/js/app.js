@@ -1,7 +1,7 @@
 // Punto de entrada: verificación de edad, router por hash, buscador y paneles.
 
 import { initCart } from "./cart.js";
-import { initChat } from "./chat.js";
+import { initChat, keepChatContextFor } from "./chat.js";
 import {
   homeView,
   notFoundView,
@@ -79,6 +79,7 @@ function markCurrentNav() {
 
 function render() {
   const { section, param } = parseRoute();
+  keepChatContextFor(section === "vino" ? param : null);
   let node;
   let target = null;
 

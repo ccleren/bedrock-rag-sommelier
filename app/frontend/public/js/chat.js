@@ -103,6 +103,11 @@ function setContext(wine) {
   renderContext();
 }
 
+// El contexto de un vino solo tiene sentido mientras se ve su ficha.
+export function keepChatContextFor(wineId) {
+  if (context && context.id !== wineId) setContext(null);
+}
+
 function setBusy(value) {
   busy = value;
   sendButton.disabled = value;
