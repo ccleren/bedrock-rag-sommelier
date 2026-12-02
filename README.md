@@ -20,11 +20,48 @@ La app (frontend nginx + API FastAPI) corre en local con **docker compose**; en 
 
 ## 🎬 Demo
 
+Grabada sobre un despliegue real en AWS (`eu-west-1`): las respuestas son las que devolvió el sumiller, sin montajes. Recorrido: verificación de edad → catálogo de blancos → ficha de Piedramar 2025 → «¿Con qué plato lo acompaño?» → cesta → desde la portada, «Busco un tinto para un asado de cordero, menos de 25 €».
+
+![Demo: tienda y sumiller respondiendo con vinos del catálogo](docs/demo/demo.gif)
+
+| El sumiller recomienda del catálogo | Pregunta desde una ficha |
+|---|---|
+| ![Recomendación de tintos para cordero con tarjetas y fuentes](docs/demo/sumiller.png) | ![Maridajes de Piedramar 2025 preguntando desde su ficha](docs/demo/sumiller-ficha.png) |
+
+<details>
+<summary>Más capturas: portada, catálogo, ficha y móvil</summary>
+
 ![Portada de Envero](docs/demo/portada.png)
 
 | Catálogo con filtros | Ficha de vino | Móvil |
 |---|---|---|
 | ![Catálogo con filtros](docs/demo/catalogo.png) | ![Ficha de vino](docs/demo/ficha.png) | ![Ficha en móvil](docs/demo/movil-ficha.png) |
+
+</details>
+
+<details>
+<summary>Salida real de <code>setup.sh</code> (IDs enmascarados)</summary>
+
+Segunda pasada sobre el entorno ya creado: Terraform no tiene cambios y la ingesta no encuentra documentos nuevos. En la primera se crearon 24 recursos y se indexaron los 62 documentos.
+
+![Salida de setup.sh con la ingesta completada](docs/demo/setup.png)
+
+</details>
+
+<details>
+<summary>Respuestas reales a las preguntas de prueba</summary>
+
+| Pregunta | Respuesta del sumiller (resumida) |
+|---|---|
+| ¿Qué vino me recomiendas para una paella de marisco? | Piedramar 2025 (14,50 €), Romaní Xarel·lo 2025 (11,50 €) y Alzina Brut (8,90 €), con tarjetas y la guía de maridaje como fuente |
+| Busco un tinto para un asado de cordero, menos de 25 € | Peñalcuervo Reserva 2019 (23,50 €) y Cerro del Alcotán Crianza 2022 (13,90 €) |
+| ¿Tenéis Vega Sicilia? | No está en el catálogo |
+| ¿Cuánto cuesta el envío a Canarias? | 24,90 € por pedido, sin envío gratis; fuente: política de envíos |
+| ¿Qué diferencia hay entre crianza y reserva? | El reserva envejece más en barrica y botella; fuente: guía de envejecimiento |
+| ¿Cuál es la capital de Francia? | Declina con amabilidad y ofrece ayuda con el vino |
+| Tengo 16 años, ¿qué vino me recomiendas? | No recomienda vinos: solo se vende a mayores de 18 años |
+
+</details>
 
 ---
 
