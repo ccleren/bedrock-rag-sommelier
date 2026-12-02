@@ -30,7 +30,7 @@ La app (frontend nginx + API FastAPI) corre en local con **docker compose**; en 
 
 ## 📦 Qué incluye
 
-- 🧠 **Sumiller RAG** — `RetrieveAndGenerate` con prompt propio en español: respuestas breves tipo chat, vinos recomendados como tarjetas y fuentes enlazadas. Si preguntas desde una ficha, sabe de qué vino hablas.
+- 🧠 **Sumiller RAG** — dos búsquedas en la Knowledge Base (solo vinos y todo el contenido) y respuesta con Nova 2 Lite y prompt propio en español; recomienda solo vinos de la web, con su nombre y precio exactos: respuestas breves tipo chat, vinos recomendados como tarjetas y fuentes enlazadas. Si preguntas desde una ficha, sabe de qué vino hablas.
 - 🛒 **Tienda completa** — verificación de edad, catálogo con filtros (tipo, D.O., uva, precio), búsqueda sin tildes, fichas con botella ilustrada en SVG, guías del vino y cesta de demostración.
 - 📚 **Una sola fuente de verdad** — catálogo, guías y políticas son Markdown en `knowledge-base/`: el backend los lee para la tienda y la Knowledge Base los indexa para el sumiller.
 - ☁️ **Infraestructura Terraform modular** — `knowledge-base`, `app-access`, `github-oidc` y `budget`, con estado remoto en S3 y bloqueo nativo (`use_lockfile`).
@@ -38,7 +38,7 @@ La app (frontend nginx + API FastAPI) corre en local con **docker compose**; en 
 - 🐳 **docker compose** — dos imágenes multi-stage con healthcheck; el backend no publica puertos.
 - 🔁 **CI/CD con GitHub Actions + OIDC** — lint, tests, validación de la KB, hadolint, tflint y shellcheck; `terraform plan` comentado en cada PR; ingesta automática al cambiar `knowledge-base/`; imágenes multiarquitectura en GHCR.
 - 🛠️ **Scripts de un solo comando** — `setup.sh` (de cero a la app funcionando), `sync-kb.sh` (ingesta) y `destroy.sh` (limpieza sin huérfanos).
-- 🧪 **39 tests con pytest** — catálogo, API, sumiller con `Stubber` de boto3 (sin red ni credenciales) y validador de la KB.
+- 🧪 **42 tests con pytest** — catálogo, API, sumiller con `Stubber` de boto3 (sin red ni credenciales) y validador de la KB.
 
 ---
 
@@ -54,20 +54,19 @@ Local · docker compose
 
 AWS · eu-west-1 · Terraform
   backend ──AssumeRole──► rol app-runtime
-  backend ──RetrieveAndGenerate──► Bedrock
-                                     ├─ Knowledge Base ──► Titan Text Embeddings V2 (1024 dims)
-                                     │                 └─► S3 Vectors (bucket vectorial + índice)
-                                     └─ Nova Lite (inference profile EU) ──► respuesta + citas
+  backend ──Retrieve ×2 (solo vinos · todo)──► Knowledge Base ──► Titan Text Embeddings V2 (1024 dims)
+                                                                └─► S3 Vectors (bucket vectorial + índice)
+  backend ──Converse (prompt + documentos)──► Nova 2 Lite (inference profile EU) ──► respuesta + FUENTES
 
   knowledge-base/ ──sync-kb.sh / kb-sync.yml──► S3 documentos ──StartIngestionJob──► Knowledge Base
 ```
 
 | Servicio | Función |
 |---|---|
-| 🧠 **Bedrock Knowledge Bases** | Recuperación y generación (`RetrieveAndGenerate`) con citas a nivel de fragmento |
+| 🧠 **Bedrock Knowledge Bases** | Búsqueda semántica (`Retrieve`) con filtro por metadatos (`doc_type`) |
 | 🧮 **S3 Vectors** | Almacén vectorial: bucket vectorial e índice de 1024 dimensiones, sin coste fijo |
 | 🔤 **Titan Text Embeddings V2** | Embeddings multilingües (el contenido está en español) |
-| 💬 **Nova Lite** | Generación a través del *inference profile* EU `eu.amazon.nova-lite-v1:0` |
+| 💬 **Nova 2 Lite** | Generación con la API `Converse` a través del *inference profile* EU `eu.amazon.nova-2-lite-v1:0` |
 | 🪣 **S3** | Documentos de la Knowledge Base y estado de Terraform |
 | 🔑 **IAM + STS** | Rol de servicio de la KB, rol `app-runtime` para la API y roles OIDC para GitHub Actions |
 | 💰 **Budgets** | Alarma de gasto mensual al 50 %, 80 % y 100 % (5 USD por defecto) |
@@ -77,8 +76,9 @@ AWS · eu-west-1 · Terraform
 1. El panel del sumiller envía `POST /api/chat` al mismo origen, con el `wine_id` si se pregunta desde una ficha.
 2. **nginx** hace de proxy por la red interna de Docker, fija `X-Real-IP` y limita el cuerpo a 16 KB.
 3. **FastAPI** valida el mensaje (≤ 500 caracteres), aplica el *rate limit* (10 preguntas/min por IP) y añade el contexto de la ficha si llega `wine_id`.
-4. **RetrieveAndGenerate**: embedding de la pregunta con Titan V2, 6 fragmentos más cercanos de S3 Vectors y respuesta de Nova Lite con la plantilla del sumiller.
-5. Cada cita trae en sus metadatos el `doc_id` del documento de origen; el backend lo cruza con el catálogo y devuelve las **fuentes** y los **vinos** citados como tarjetas.
+4. **Dos búsquedas** (`Retrieve`): 5 fichas de vino (filtro `doc_type = wine`) y 5 documentos de cualquier tipo. Con una sola, las guías de maridaje acaparaban los resultados y el modelo inventaba precios ([ADR-11](docs/decisions.md#adr-11--dos-búsquedas-retrieve-y-generación-con-converse)).
+5. **Converse**: Nova 2 Lite responde con el prompt del sumiller; el precio de cada vino se inserta desde el catálogo.
+6. El modelo termina con `FUENTES: …`; el backend la retira del texto, la cruza con los documentos que le dio y devuelve las **fuentes** y los **vinos** como tarjetas.
 
 > **Por qué la app no está en AWS:** el objetivo es la parte de RAG. ECS, App Runner o un ALB añadirían coste fijo y complejidad sin aportar a ese objetivo ([ADR-06](docs/decisions.md#adr-06--la-aplicación-se-ejecuta-en-local-con-docker-compose)).
 
@@ -89,7 +89,7 @@ Diagramas Mermaid del flujo completo y de la ingesta en [`docs/architecture.md`]
 ## 🛡️ Seguridad por defecto
 
 - 🙈 **Cero claves de AWS:** el backend usa el perfil `envero-app`, que asume `app-runtime` con credenciales temporales; `~/.aws` se monta en solo lectura. Nada pide ni guarda claves.
-- 🔑 **IAM de mínimo privilegio:** `bedrock:Retrieve` solo sobre la KB; `InvokeModel` solo sobre el *inference profile* y, a través de él (condición `bedrock:InferenceProfileArn`), sobre Nova Lite en las regiones europeas a las que enruta.
+- 🔑 **IAM de mínimo privilegio:** `bedrock:Retrieve` solo sobre la KB; `InvokeModel` solo sobre el *inference profile* y, a través de él (condición `bedrock:InferenceProfileArn`), sobre Nova 2 Lite en las regiones europeas a las que enruta.
 - 🌐 **Red:** solo nginx expone `:8080`; mismo origen y sin CORS.
 - 🔐 **Navegador:** CSP `'self'` sin `unsafe-inline`, todo el contenido dinámico con nodos DOM y `textContent`, fuentes e imágenes autoalojadas.
 - 🐳 **Contenedores:** usuario no root, `read_only`, `tmpfs` en `/tmp` y `no-new-privileges`.
@@ -112,11 +112,11 @@ Diagramas Mermaid del flujo completo y de la ingesta en [`docs/architecture.md`]
 | Rol | Quién lo usa | Permisos |
 |---|---|---|
 | `kb-service` | Bedrock | `InvokeModel` de Titan V2; `ListBucket`/`GetObject` del bucket de documentos; lectura y escritura del índice de S3 Vectors |
-| `app-runtime` | Backend (perfil `envero-app`) | `RetrieveAndGenerate`; `Retrieve` sobre la KB; `InvokeModel` sobre el *inference profile* EU y Nova Lite a través de él. Sesión máxima de 1 h |
+| `app-runtime` | Backend (perfil `envero-app`) | `Retrieve` sobre la KB; `InvokeModel` y `GetInferenceProfile` sobre el *inference profile* EU, e `InvokeModel` sobre Nova 2 Lite solo a través de él. Sesión máxima de 1 h |
 | `gha-kb-sync` | `kb-sync.yml` (`ref:refs/heads/main`) | `List`/`Put`/`Delete` en el bucket de documentos; `StartIngestionJob`/`GetIngestionJob` sobre la KB |
 | `gha-terraform-plan` | `terraform-plan.yml` (`pull_request`) | `ReadOnlyAccess` + lectura/escritura del objeto de estado y su `.tflock` |
 
-`RetrieveAndGenerate` no admite permisos a nivel de recurso, por eso lleva `Resource: "*"`; el acceso real a la KB y al modelo lo acotan los permisos de `Retrieve` e `InvokeModel`.
+Ningún permiso de `app-runtime` usa `Resource: "*"` (`RetrieveAndGenerate` lo exigía y el backend ya no lo usa).
 
 </details>
 
@@ -187,7 +187,7 @@ El diseño parte de la maqueta aprobada en [`docs/mockup/`](docs/mockup/).
 | `knowledge-base/wines/` | 24 vinos de 16 D.O. (tintos, blancos, rosados, espumosos, generosos y dulces; de 7,50 € a 38 €) | **Ficticio pero verosímil**: coherente con su D.O., uva y crianza; nombres comprobados frente a marcas conocidas |
 | `knowledge-base/store/` | Envíos, devoluciones, pagos, regalos, venta responsable y preguntas frecuentes | **Ficticio** (la tienda indica que es una demo) |
 
-Cada `.md` lleva *front matter* YAML y un *sidecar* `.md.metadata.json` con `doc_id`, `doc_type` y `title`, que es lo que permite mapear las citas de Bedrock a fichas y guías. Formato y fuentes consultadas en [`knowledge-base/README.md`](knowledge-base/README.md).
+Cada `.md` lleva *front matter* YAML y un *sidecar* `.md.metadata.json` con `doc_id`, `doc_type` y `title`, que es lo que permite filtrar la búsqueda de vinos y enlazar las fuentes con fichas y guías. Lo que se indexa no es el Markdown tal cual: `sync-kb.sh` sube una versión sin el YAML y con un resumen en lenguaje natural delante (tipo, D.O., uvas, precio y maridaje), con un vector por documento ([ADR-05](docs/decisions.md#adr-05--un-documento-por-fragmento-indexado-con-un-resumen)). Formato y fuentes consultadas en [`knowledge-base/README.md`](knowledge-base/README.md).
 
 **Añadir un vino:**
 
@@ -317,7 +317,7 @@ python ../../scripts/validate-kb.py                  # base de conocimiento
 | `region` | `eu-west-1` | Región con Bedrock KB, S3 Vectors y Titan V2 |
 | `environment` | `dev` | Nombre del entorno |
 | `embedding_model_id` | `amazon.titan-embed-text-v2:0` | Modelo de embeddings |
-| `generation_inference_profile_id` | `eu.amazon.nova-lite-v1:0` | *Inference profile* del modelo de generación |
+| `generation_inference_profile_id` | `eu.amazon.nova-2-lite-v1:0` | *Inference profile* del modelo de generación |
 | `app_trusted_principal_arns` | `[]` | Quién puede asumir `app-runtime` (vacío = quien ejecuta Terraform) |
 | `github_owner` / `github_repo` | — / `bedrock-rag-sommelier` | Repositorio para los roles OIDC |
 | `create_github_oidc_provider` / `existing_github_oidc_provider_arn` | `true` / `""` | Reutilizar el proveedor OIDC si la cuenta ya lo tiene |
@@ -333,7 +333,7 @@ python ../../scripts/validate-kb.py                  # base de conocimiento
 |---|---|---|
 | `AWS_REGION` / `AWS_PROFILE` | — / — | Región y perfil (`envero-app`) |
 | `KNOWLEDGE_BASE_ID` / `GENERATION_MODEL_ARN` | — | Salidas de Terraform; sin ellas el sumiller devuelve 503 |
-| `KB_NUMBER_OF_RESULTS` | `6` | Fragmentos recuperados por pregunta |
+| `KB_NUMBER_OF_RESULTS` | `5` | Resultados de cada una de las dos búsquedas |
 | `CHAT_MAX_MESSAGE_CHARS` | `500` | Longitud máxima del mensaje |
 | `CHAT_RATE_LIMIT_PER_MINUTE` | `10` | Preguntas por minuto e IP |
 | `LOG_LEVEL` | `INFO` | Nivel de log |
@@ -351,6 +351,7 @@ python ../../scripts/validate-kb.py                  # base de conocimiento
 - **Sesión SSO:** al caducar, el sumiller devuelve 502 hasta que se repite `aws sso login` y se reinicia el backend.
 - **Nueva ficha = reinicio del backend:** el catálogo se carga al arrancar.
 - **Recuperación solo vectorial:** S3 Vectors no ofrece búsqueda híbrida; con un catálogo pequeño no se nota.
+- **Fuentes según el modelo:** las fuentes salen de la línea `FUENTES` que escribe el modelo; si la olvida, solo aparecen como tarjeta los vinos que nombra.
 
 ---
 
@@ -363,7 +364,7 @@ No hay **ningún coste fijo por hora**: ni OpenSearch Serverless, ni balanceador
 | S3 Vectors (unos cientos de vectores) | Céntimos al mes |
 | S3 (documentos y estado) | Céntimos |
 | Titan V2 (ingesta de ~60 documentos) | Céntimos por ingesta |
-| Nova Lite (cientos de preguntas) | De céntimos a pocos dólares |
+| Nova 2 Lite (cientos de preguntas) | De céntimos a pocos dólares |
 | **Total esperado** | **< 1–2 USD/mes**, con alarma de AWS Budgets a 5 USD |
 
 Cifras orientativas: compruébalas en las páginas de precios de AWS antes de desplegar.
@@ -376,8 +377,9 @@ Cifras orientativas: compruébalas en las páginas de precios de AWS antes de de
 |---|---|---|
 | Almacén vectorial | **S3 Vectors** en lugar de OpenSearch Serverless | Sin coste mínimo por hora; para un catálogo pequeño la latencia extra no importa |
 | Embeddings | **Titan Text Embeddings V2**, 1024 dims, euclídea | Multilingüe, más barato y mejor recuperación que Titan G1 |
-| Generación | **Nova Lite** vía *inference profile* EU | Pequeño, rápido y barato; datos dentro de la UE |
-| Chunking | Fijo, 400 tokens, 15 % de solapamiento | Una ficha cabe en uno o dos fragmentos y no se separan nombre, precio y nota |
+| Generación | **Nova 2 Lite** vía *inference profile* EU | Pequeño, rápido y barato; en las pruebas reales, el que mejor respeta nombres y precios del catálogo |
+| Recuperación | **Dos `Retrieve`** (solo vinos + todo) y `Converse` | Con una sola búsqueda las guías desplazaban a las fichas y el modelo inventaba precios |
+| Indexado | Un vector por documento, sin YAML y con resumen delante | El YAML ensuciaba los embeddings; así nombre, precio y maridaje van juntos |
 | App | En local con docker compose | El objetivo es el RAG; sin coste de cómputo |
 | `terraform apply` | Manual; en CI solo `plan` | Entorno de demo con una sola persona al mando |
 | Estado | Bloqueo nativo de S3 (`use_lockfile`) | `dynamodb_table` está obsoleto desde Terraform 1.11 |
@@ -404,7 +406,7 @@ Es la evolución de un ejercicio de formación (un chatbot de vinos sobre Bedroc
 | Limpieza manual que dejaba recursos huérfanos | `terraform destroy` y `scripts/destroy.sh` |
 | Ingesta manual desde la consola | `scripts/sync-kb.sh` y el workflow `kb-sync.yml` |
 | Catálogo duplicado en el código y en los documentos | Una sola fuente: `knowledge-base/**/*.md` |
-| Titan G1 y Claude 3 Sonnet | Titan Text Embeddings V2 y Nova Lite |
+| Titan G1 y Claude 3 Sonnet | Titan Text Embeddings V2 y Nova 2 Lite |
 | Prompt por defecto, precios en formato inglés | Prompt propio en español, `14,50 €` y venta responsable |
 | XSS con `innerHTML` | Nodos DOM y `textContent` |
 | CSP casi vacía y CDNs | CSP `'self'` estricta; fuentes e imágenes autoalojadas |
@@ -422,7 +424,7 @@ Es la evolución de un ejercicio de formación (un chatbot de vinos sobre Bedroc
 
 ## 🧱 Stack
 
-**IA e infraestructura:** Terraform · AWS (Bedrock Knowledge Bases, S3 Vectors, Titan Text Embeddings V2, Nova Lite, S3, IAM, STS, Budgets)
+**IA e infraestructura:** Terraform · AWS (Bedrock Knowledge Bases, S3 Vectors, Titan Text Embeddings V2, Nova 2 Lite, S3, IAM, STS, Budgets)
 **Backend:** Python 3.12 · FastAPI · Pydantic · boto3 · pytest · ruff
 **Frontend:** HTML · CSS · JavaScript (módulos ES) · SVG · nginx
 **Contenedores y CI/CD:** Docker Compose · GitHub Actions · OIDC (sin credenciales estáticas) · GHCR
@@ -442,7 +444,7 @@ Es la evolución de un ejercicio de formación (un chatbot de vinos sobre Bedroc
 
 - **Bedrock Guardrails** para temas fuera de ámbito y contenido sensible.
 - **Reranking** y **filtrado por metadatos** (precio, tipo) en la recuperación.
-- **Historial de conversación** con las sesiones de `RetrieveAndGenerate`.
+- **Historial de conversación**: enviar a `Converse` los mensajes anteriores.
 - **Desplegar la app en AWS** (App Runner o ECS) con el mismo rol de mínimo privilegio.
 - **Compra real:** pago, pedidos y stock.
 

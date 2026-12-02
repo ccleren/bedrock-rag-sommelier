@@ -16,20 +16,18 @@ flowchart LR
 
   subgraph aws["AWS · eu-west-1 · Terraform"]
     sts["STS<br/>AssumeRole app-runtime"]
-    rag["Bedrock<br/>RetrieveAndGenerate"]
-    kb["Knowledge Base"]
+    kb["Knowledge Base<br/>Retrieve"]
     emb["Titan Text<br/>Embeddings V2"]
     vec[("S3 Vectors<br/>bucket + índice")]
-    llm["Nova Lite<br/>inference profile EU"]
+    llm["Nova 2 Lite · Converse<br/>inference profile EU"]
     docs[("S3<br/>bucket de documentos")]
   end
 
   api --> sts
-  api --> rag
-  rag --> kb
+  api -->|"2 búsquedas"| kb
   kb --> emb
   kb --> vec
-  rag --> llm
+  api -->|"prompt + documentos"| llm
   docs -.->|"ingesta"| kb
 ```
 
@@ -41,22 +39,22 @@ sequenceDiagram
   participant U as Navegador
   participant N as nginx
   participant A as FastAPI
-  participant B as Bedrock (RetrieveAndGenerate)
+  participant B as Knowledge Base (Retrieve)
   participant V as S3 Vectors
-  participant M as Nova Lite (perfil EU)
+  participant M as Nova 2 Lite (Converse, perfil EU)
 
   U->>N: POST /api/chat {message, wine_id}
   N->>A: proxy + X-Real-IP
   A->>A: validación (Pydantic) y rate limit por IP
-  A->>A: contexto de la ficha si llega wine_id
-  A->>B: retrieve_and_generate (KB, modelo, prompt propio)
-  B->>B: embedding de la pregunta (Titan V2)
-  B->>V: búsqueda vectorial (6 fragmentos)
-  V-->>B: fragmentos + metadatos (doc_id)
-  B->>M: prompt del sumiller + resultados
-  M-->>B: respuesta
-  B-->>A: texto + citas (retrievedReferences)
-  A->>A: doc_id → fuentes y tarjetas de vino
+  A->>B: retrieve (filtro doc_type = wine, 5 resultados)
+  A->>B: retrieve (sin filtro, 5 resultados)
+  B->>V: embedding de la pregunta (Titan V2) y búsqueda vectorial
+  V-->>B: documentos + metadatos (doc_id)
+  B-->>A: resultados de las dos búsquedas
+  A->>A: une sin duplicados, añade el vino de la ficha y los precios del catálogo
+  A->>M: converse (prompt del sumiller + documentos + pregunta)
+  M-->>A: respuesta + línea FUENTES
+  A->>A: FUENTES y vinos nombrados → fuentes y tarjetas
   A-->>N: {answer, sources, wines}
   N-->>U: JSON
   U->>U: render con nodos DOM (sin innerHTML)
@@ -64,37 +62,37 @@ sequenceDiagram
 
 1. **Frontend**: el panel del sumiller envía la pregunta a `/api/chat`, en el mismo origen. Si la pregunta se hace desde una ficha, añade el `wine_id`.
 2. **nginx**: hace de proxy al backend por la red interna de Docker. Fija `X-Real-IP` con la IP real del cliente y limita el cuerpo a 16 KB.
-3. **FastAPI**:
-   - valida el mensaje (no vacío y como mucho 500 caracteres) y aplica un *rate limit* de 10 peticiones por minuto e IP;
-   - si llega `wine_id`, añade al mensaje el contexto «El cliente está viendo el vino…».
-4. **RetrieveAndGenerate**: Bedrock calcula el embedding de la pregunta con Titan Text Embeddings V2 y recupera de S3 Vectors los 6 fragmentos más cercanos. Después genera la respuesta con Nova Lite usando la plantilla de prompt propia del sumiller, que está en `assistant.py`.
-5. **Citas**: cada fragmento citado trae en sus metadatos el `doc_id` del documento de origen. El backend lo busca en el catálogo cargado en memoria y construye:
-   - `sources`: los documentos citados, sin duplicados y en orden de aparición;
-   - `wines`: los vinos citados, como tarjetas.
-6. **Errores**: un fallo de Bedrock se registra en el log con una pista útil y se devuelve un 502 genérico. Nunca hay respuestas simuladas.
+3. **FastAPI** valida el mensaje (no vacío y como mucho 500 caracteres) y aplica un *rate limit* de 10 peticiones por minuto e IP.
+4. **Dos búsquedas** con `Retrieve` en la Knowledge Base (Titan Text Embeddings V2 + S3 Vectors): una filtrada a las fichas de vino (`doc_type = wine`) y otra en todo el contenido, con 5 resultados cada una. Con una sola búsqueda, las guías de maridaje ocupaban todos los huecos y no llegaba ningún vino ([ADR-11](decisions.md#adr-11--dos-búsquedas-retrieve-y-generación-con-converse)).
+5. **Prompt**: el backend une los resultados sin duplicados, añade el vino de la ficha si llega `wine_id` e inserta el precio de cada vino desde el catálogo. Cada documento va marcado con su id y su tipo (vino, guía o tienda).
+6. **Converse**: Nova 2 Lite genera la respuesta con el prompt del sumiller (`assistant.py`) y termina con una línea `FUENTES: …`.
+7. **Fuentes**: el backend retira esa línea del texto y construye, sin duplicados:
+   - `sources`: los documentos citados que de verdad recibió el modelo, más los vinos que nombra;
+   - `wines`: esos vinos, como tarjetas con los datos del catálogo.
+8. **Errores**: un fallo de Bedrock se registra en el log con una pista útil y se devuelve un 502 genérico. Nunca hay respuestas simuladas.
 
 Los permisos los da el rol `app-runtime`, que el backend asume con el perfil `envero-app`:
-- `RetrieveAndGenerate`;
 - `Retrieve`, solo sobre la Knowledge Base;
-- `InvokeModel` sobre el *inference profile* y, solo a través de ese perfil, sobre el modelo Nova Lite en las regiones europeas a las que enruta.
+- `InvokeModel` y `GetInferenceProfile` sobre el *inference profile* y, solo a través de ese perfil, `InvokeModel` sobre Nova 2 Lite en las regiones europeas a las que enruta.
 
 ## Flujo de ingesta
 
 ```mermaid
 flowchart LR
-  md["knowledge-base/**/*.md"] --> val["validate-kb.py<br/>valida y genera *.metadata.json"]
+  md["knowledge-base/**/*.md"] --> val["validate-kb.py --build-dir<br/>valida, quita el YAML y añade un resumen"]
   val --> sync["aws s3 sync --delete<br/>wines/ guides/ store/"]
   sync --> s3[("Bucket de documentos")]
   s3 --> job["StartIngestionJob"]
-  job --> chunk["Chunking fijo<br/>400 tokens · 15 %"]
+  job --> chunk["Sin chunking<br/>1 documento = 1 vector"]
   chunk --> emb["Titan V2<br/>1024 dims"]
   emb --> vec[("Índice S3 Vectors")]
 ```
 
 - Lo ejecuta `scripts/sync-kb.sh`, en local o desde el workflow `kb-sync.yml` cuando cambia `knowledge-base/` en `main`.
+- Lo que se sube no es el Markdown tal cual: `validate-kb.py --build-dir` quita el *front matter* YAML y pone delante un resumen en lenguaje natural (en un vino: tipo, D.O., uvas, precio, estilo y maridaje), que mejora mucho la búsqueda ([ADR-05](decisions.md#adr-05--un-documento-por-fragmento-indexado-con-un-resumen)).
 - El script espera a que el *ingestion job* termine en `COMPLETE` o `FAILED` y muestra las estadísticas.
 - Terraform no lanza la ingesta: solo crea los recursos.
-- El índice declara `AMAZON_BEDROCK_TEXT` y `AMAZON_BEDROCK_METADATA` como metadatos **no filtrables**. Sin ellos, la ingesta falla, porque el texto de cada fragmento supera el límite de 2 KB de los metadatos filtrables.
+- El índice declara `AMAZON_BEDROCK_TEXT` y `AMAZON_BEDROCK_METADATA` como metadatos **no filtrables**. Sin ellos, la ingesta falla, porque el texto de cada documento supera el límite de 2 KB de los metadatos filtrables. `doc_type` sí es filtrable: es lo que usa la búsqueda de solo vinos.
 
 ## Una sola fuente de verdad
 

@@ -6,9 +6,9 @@ Registros cortos de las decisiones del proyecto: contexto, decisión y consecuen
 
 ## ADR-01 · Región `eu-west-1` (Irlanda)
 
-- **Contexto**: hacen falta Bedrock Knowledge Bases, S3 Vectors, Titan Text Embeddings V2 y Nova Lite en la misma región, y conviene que los datos se queden en la UE.
+- **Contexto**: hacen falta Bedrock Knowledge Bases, S3 Vectors, Titan Text Embeddings V2 y Nova 2 Lite en la misma región, y conviene que los datos se queden en la UE.
 - **Decisión**: `eu-west-1`, como variable de Terraform.
-- **Consecuencias**: tiene todos los servicios necesarios, y el *inference profile* EU de Nova Lite admite eu-west-1 como región de origen. Cambiar de región solo exige cambiar la variable y comprobar la disponibilidad de los servicios.
+- **Consecuencias**: tiene todos los servicios necesarios, y el *inference profile* EU de Nova 2 Lite admite eu-west-1 como región de origen. Cambiar de región solo exige cambiar la variable y comprobar la disponibilidad de los servicios.
 
 ## ADR-02 · S3 Vectors en lugar de OpenSearch Serverless
 
@@ -25,20 +25,22 @@ Registros cortos de las decisiones del proyecto: contexto, decisión y consecuen
 - **Decisión**: `amazon.titan-embed-text-v2:0` con 1024 dimensiones, `FLOAT32` y distancia euclídea (la recomendación de AWS para Knowledge Bases con S3 Vectors).
 - **Consecuencias**: es multilingüe (el contenido está en español), más barato y con mejor recuperación que G1. Si en algún momento se cambian las dimensiones, hay que recrear el índice.
 
-## ADR-04 · Nova Lite mediante el *inference profile* EU
+## ADR-04 · Nova 2 Lite mediante el *inference profile* EU
 
 - **Contexto**: el original usaba Claude 3 Sonnet, un modelo caro y antiguo. Para un sumiller de catálogo basta un modelo pequeño y rápido que siga bien las instrucciones.
-- **Decisión**: Amazon Nova Lite a través de `eu.amazon.nova-lite-v1:0`, configurable por variable. Nova 2 Lite (`eu.amazon.nova-2-lite-v1:0`) es una alternativa directa.
+- **Decisión**: Amazon Nova 2 Lite a través de `eu.amazon.nova-2-lite-v1:0`, configurable por variable. Se empezó con Nova Lite (`eu.amazon.nova-lite-v1:0`), pero en las pruebas reales a veces nombraba los vinos por la uva («Albariño») y mezclaba precios. Con los mismos documentos, Nova 2 Lite usaba siempre el nombre exacto y el precio de la ficha.
 - **Consecuencias**:
   - coste muy bajo por pregunta;
   - el perfil reparte las peticiones entre varias regiones europeas, así que IAM debe permitir el modelo en todas ellas. Se usa un comodín de región, limitado con la condición `bedrock:InferenceProfileArn`;
-  - el prompt es propio, en español, y pide respuestas breves, tipo chat.
+  - el prompt es propio, en español, y pide respuestas breves, tipo chat (como mucho unas 80 palabras y tres vinos).
 
-## ADR-05 · Chunking fijo de 400 tokens con 15 % de solapamiento
+## ADR-05 · Un documento por fragmento, indexado con un resumen
 
-- **Contexto**: los documentos son cortos (fichas de una pantalla y guías de pocas secciones).
-- **Decisión**: `FIXED_SIZE`, 400 tokens y 15 % de solapamiento.
-- **Consecuencias**: una ficha cabe en uno o dos fragmentos y conserva juntos el nombre, el precio y la nota de cata. El chunking semántico o jerárquico no compensa su coste extra con este volumen.
+- **Contexto**: los documentos son cortos (fichas de una pantalla y guías de pocas secciones). En la primera versión (fragmentos fijos de 400 tokens, con el Markdown tal cual) la búsqueda funcionaba mal: el *front matter* YAML (colores, listas, fechas) ensuciaba los embeddings, y el nombre y el precio de un vino podían quedar en un fragmento distinto del de su maridaje.
+- **Decisión**:
+  - *chunking* `NONE`: cada documento es un único vector;
+  - `sync-kb.sh` sube a S3 una versión preparada por `validate-kb.py --build-dir`, sin el YAML y con un resumen en lenguaje natural delante («Piedramar 2025 es un vino blanco… Precio: 14,50 €… Marida con: marisco, pescado, arroces…»). El Markdown de `knowledge-base/` sigue siendo la única fuente.
+- **Consecuencias**: con la pregunta «¿qué vino para una paella de marisco?», los vinos más cercanos pasan a ser los blancos y espumosos adecuados, en lugar de un moscatel o un tinto reserva. Cambiar la estrategia de *chunking* recrea la fuente de datos y obliga a volver a ingerir.
 
 ## ADR-06 · La aplicación se ejecuta en local con docker compose
 
@@ -84,3 +86,12 @@ Registros cortos de las decisiones del proyecto: contexto, decisión y consecuen
   - las botellas son SVG generados con `createElementNS`;
   - fuentes autoalojadas y CSP `'self'` estricta.
 - **Consecuencias**: no hay dependencias que actualizar en el navegador, y un mensaje como `<img src=x onerror=alert(1)>` se muestra como texto. A cambio, la interfaz se escribe más a mano.
+
+## ADR-11 · Dos búsquedas (`Retrieve`) y generación con `Converse`
+
+- **Contexto**: la primera versión usaba `RetrieveAndGenerate`, que hace una sola búsqueda. Para «¿qué vino para una paella?», las siete guías de maridaje se parecen más a la pregunta que cualquier ficha y ocupaban todos los resultados (también con 10 o 20). Sin fichas en el prompt, el modelo recomendaba uvas («Albariño 12,50 €») con precios inventados. Pasaba igual con Nova Lite, Nova 2 Lite y Nova Pro.
+- **Decisión**: el backend hace dos llamadas a `Retrieve` sobre la misma Knowledge Base, una filtrada por metadatos a `doc_type = wine` y otra sin filtro (5 resultados cada una), las junta sin duplicados y genera la respuesta con `Converse`. Si la pregunta llega desde una ficha, ese vino se añade siempre. El precio de cada vino se inserta desde el catálogo. El modelo termina con una línea `FUENTES: …` que el backend retira del texto y cruza con los documentos que le dio; los vinos que nombra se comprueban contra el catálogo.
+- **Consecuencias**:
+  - siempre llegan vinos reales al prompt, así que recomienda solo lo que hay en la web, con su nombre y su precio exactos;
+  - el rol `app-runtime` ya no necesita `bedrock:RetrieveAndGenerate` (que solo admite `Resource: "*"`): basta `Retrieve` sobre la KB e `InvokeModel` sobre el perfil;
+  - las fuentes dependen de que el modelo cite bien; si no lo hace, siguen saliendo como tarjeta los vinos que nombra.
