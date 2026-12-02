@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Elimina todo lo que crea el proyecto: contenedores y recursos de AWS del entorno dev.
-# El bucket de estado (bootstrap) se conserva salvo con --all.
+# El bucket de estado (bootstrap) se conserva salvo con --all. La confirmación es
+# escribir el nombre del proyecto; después, terraform destroy no vuelve a preguntar.
 #
 # Uso: scripts/destroy.sh [--profile NOMBRE] [--all]
 set -euo pipefail
@@ -55,7 +56,7 @@ fi
 step "Destruyendo la infraestructura del entorno dev"
 if [[ -f "$TF_DEV_DIR/backend.hcl" ]]; then
   terraform -chdir="$TF_DEV_DIR" init -input=false -backend-config=backend.hcl >/dev/null
-  terraform -chdir="$TF_DEV_DIR" destroy -input=false
+  terraform -chdir="$TF_DEV_DIR" destroy -input=false -auto-approve
   ok "Recursos del entorno dev eliminados"
 else
   warn "No existe backend.hcl: no hay entorno dev que destruir."
@@ -93,7 +94,7 @@ if [[ "$DESTROY_BOOTSTRAP" == "1" ]]; then
     [[ "$(jq '.Objects | length' <<<"$PAGE")" == "0" ]] && break
     aws s3api delete-objects --bucket "$STATE_BUCKET" --delete "$(jq -c '{Objects: .Objects, Quiet: true}' <<<"$PAGE")" >/dev/null
   done
-  terraform -chdir="$TF_BOOTSTRAP_DIR" destroy -input=false
+  terraform -chdir="$TF_BOOTSTRAP_DIR" destroy -input=false -auto-approve
   rm -f "$TF_DEV_DIR/backend.hcl"
   ok "Bucket de estado eliminado"
 fi
