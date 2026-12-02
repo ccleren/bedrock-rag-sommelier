@@ -241,7 +241,7 @@ Cada `.md` lleva *front matter* YAML y un *sidecar* `.md.metadata.json` con `doc
 bedrock-rag-sommelier/
 ├── app/
 │   ├── backend/                 # FastAPI: catálogo, sumiller (Bedrock), rate limit + tests
-│   └── frontend/                # nginx.conf + public/ (HTML, CSS, JS, fuentes, logo, fotos)
+│   └── frontend/                # nginx.conf + public/ (HTML, CSS, JS, fuentes, logo, ilustraciones)
 ├── knowledge-base/              # fichas de vino, guías y políticas (Markdown + metadatos)
 ├── infra/
 │   ├── bootstrap/               # bucket del estado remoto de Terraform
@@ -471,7 +471,7 @@ Es la evolución de un ejercicio de formación (un chatbot de vinos sobre Bedroc
 ## 🙏 Créditos
 
 - **Tipografías:** [Fraunces](https://github.com/undercasetype/Fraunces) e [Inter](https://github.com/rsms/inter), SIL Open Font License 1.1, autoalojadas ([`OFL.txt`](app/frontend/public/fonts/OFL.txt)).
-- **Fotos de ambiente:** [Unsplash](https://unsplash.com); autores en [`CREDITS.md`](app/frontend/public/img/photos/CREDITS.md). Mientras falten, la web muestra un *placeholder* neutro.
+- **Ilustraciones:** SVG propios con la paleta de la web (racimo en envero y cuatro maridajes), en [`app/frontend/public/img/illustrations/`](app/frontend/public/img/illustrations/). Sin fotos de stock.
 - **Contenido real:** Consejos Reguladores, pliegos de condiciones y normativa, listados en [`knowledge-base/README.md`](knowledge-base/README.md).
 - **Botellas:** SVG generados desde cada ficha; sin fotos, etiquetas ni logos de bodegas reales.
 

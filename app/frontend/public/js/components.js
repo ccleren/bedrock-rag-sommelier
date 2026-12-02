@@ -44,7 +44,7 @@ export function miniWine(wine, { onClick } = {}) {
 }
 
 /**
- * Foto de Unsplash con placeholder neutro mientras el fichero no exista.
+ * Imagen de ambiente (ilustración SVG) con un placeholder neutro si no carga.
  * El evento error se engancha por JS (la CSP no permite onerror inline).
  */
 export function photo({ src, alt, placeholder, className = "" }) {
@@ -53,7 +53,7 @@ export function photo({ src, alt, placeholder, className = "" }) {
     "figure",
     { class: `photo ${className}`.trim() },
     img,
-    h("figcaption", { class: "photo__placeholder" }, icon(ICONS.camera, 16), `Foto · ${placeholder}`),
+    h("figcaption", { class: "photo__placeholder" }, icon(ICONS.camera, 16), placeholder),
   );
   const markMissing = () => figure.classList.add("is-missing");
   img.addEventListener("error", markMissing, { once: true });

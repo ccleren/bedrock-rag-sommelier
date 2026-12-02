@@ -19,13 +19,12 @@ import {
 } from "./format.js";
 import { renderMarkdown } from "./markdown.js";
 
-// --- Fotos (Unsplash) ---------------------------------------------------------
-// Mientras no existan los ficheros, se muestra un placeholder neutro.
+// --- Ilustraciones (SVG propios, en img/illustrations/) ---------------------------
 
 const HERO_PHOTO = {
-  src: "/img/photos/hero.webp",
-  alt: "Racimos de uva en envero, con granos verdes y morados en la misma cepa",
-  placeholder: "racimos en envero, mitad verdes y mitad morados",
+  src: "/img/illustrations/envero.svg",
+  alt: "Ilustración de un racimo de uva en envero, con granos verdes, rosados y morados",
+  placeholder: "racimo en envero",
 };
 
 export const PAIRINGS = [
@@ -33,33 +32,33 @@ export const PAIRINGS = [
     guide: "maridaje-arroces-y-marisco",
     title: "Arroces y marisco",
     text: "Blancos atlánticos y espumosos con buena acidez.",
-    src: "/img/photos/arroces-marisco.webp",
-    alt: "Paella de marisco servida en la mesa",
-    placeholder: "paella de marisco en la mesa",
+    src: "/img/illustrations/arroces-marisco.svg",
+    alt: "Ilustración de una paella de marisco junto a una copa de vino blanco",
+    placeholder: "paella de marisco",
   },
   {
     guide: "maridaje-carnes-rojas",
     title: "Carnes a la brasa",
     text: "Tintos con cuerpo de Ribera, Toro o Priorat.",
-    src: "/img/photos/carnes-brasa.webp",
-    alt: "Chuletón cocinándose sobre las brasas",
+    src: "/img/illustrations/carnes-brasa.svg",
+    alt: "Ilustración de un chuletón a la brasa junto a una copa de vino tinto",
     placeholder: "chuletón a la brasa",
   },
   {
     guide: "maridaje-quesos",
     title: "Quesos",
     text: "Del fino al Pedro Ximénez, según el queso.",
-    src: "/img/photos/quesos.webp",
-    alt: "Tabla de quesos curados con frutos secos",
-    placeholder: "tabla de quesos curados",
+    src: "/img/illustrations/quesos.svg",
+    alt: "Ilustración de una tabla de quesos con nueces y uvas junto a una copa de generoso",
+    placeholder: "tabla de quesos",
   },
   {
     guide: "maridaje-pescados",
     title: "Pescados y tapas",
     text: "Blancos frescos, finos y manzanillas.",
-    src: "/img/photos/pescado-tapas.webp",
-    alt: "Tapas de pescado y boquerones en una barra",
-    placeholder: "pescado o tapas en la barra",
+    src: "/img/illustrations/pescado-tapas.svg",
+    alt: "Ilustración de boquerones, aceitunas y pan en una barra junto a una copita de fino",
+    placeholder: "tapas en la barra",
   },
 ];
 
