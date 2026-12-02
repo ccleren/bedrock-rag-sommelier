@@ -18,8 +18,8 @@ locals {
     data.aws_iam_session_context.current.issuer_arn
   ]
 
-  # El perfil de inferencia EU (p. ej. eu.amazon.nova-lite-v1:0) apunta al modelo
-  # fundacional sin el prefijo geográfico (amazon.nova-lite-v1:0).
+  # El perfil de inferencia EU (p. ej. eu.amazon.nova-2-lite-v1:0) apunta al modelo
+  # fundacional sin el prefijo geográfico (amazon.nova-2-lite-v1:0).
   foundation_model_id   = replace(var.inference_profile_id, "/^(eu|us|apac|global)\\./", "")
   inference_profile_arn = "arn:${local.partition}:bedrock:${local.region}:${local.account_id}:inference-profile/${var.inference_profile_id}"
 }
@@ -43,30 +43,25 @@ resource "aws_iam_role" "app_runtime" {
 }
 
 data "aws_iam_policy_document" "permissions" {
-  # RetrieveAndGenerate no admite permisos a nivel de recurso (la referencia de
-  # autorización de Bedrock no define tipos de recurso para esta acción), así que
-  # requiere "*". La recuperación real sí queda acotada a la KB con bedrock:Retrieve.
-  statement {
-    sid       = "RetrieveAndGenerate"
-    actions   = ["bedrock:RetrieveAndGenerate"]
-    resources = ["*"]
-  }
-
+  # El backend busca con Retrieve y genera con Converse (InvokeModel): no necesita
+  # RetrieveAndGenerate, que solo admite Resource "*".
   statement {
     sid       = "RetrieveFromKnowledgeBase"
     actions   = ["bedrock:Retrieve"]
     resources = [var.knowledge_base_arn]
   }
 
+  # Bedrock consulta el perfil (GetInferenceProfile) antes de invocarlo.
   statement {
     sid       = "InvokeViaInferenceProfile"
-    actions   = ["bedrock:InvokeModel"]
+    actions   = ["bedrock:InvokeModel", "bedrock:GetInferenceProfile"]
     resources = [local.inference_profile_arn]
   }
 
   # Un perfil cross-region (EU) enruta cada petición a una de varias regiones
-  # europeas (hoy eu-central-1, eu-north-1, eu-west-1 y eu-west-3), y Bedrock
-  # exige permiso sobre el modelo fundacional en la región de destino. La lista
+  # europeas (hoy eu-central-1, eu-north-1, eu-south-1, eu-south-2, eu-west-1 y
+  # eu-west-3), y Bedrock exige permiso sobre el modelo fundacional en la región
+  # de destino. La lista
   # la gestiona AWS y puede cambiar, por eso la región va con comodín; la
   # condición limita el permiso a las invocaciones hechas A TRAVÉS de este perfil,
   # de modo que no sirve para llamar al modelo directamente en ninguna región.

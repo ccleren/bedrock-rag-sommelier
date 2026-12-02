@@ -24,7 +24,7 @@ def settings() -> Settings:
     return Settings(
         kb_dir=KB_DIR,
         knowledge_base_id="KBTEST1234",
-        generation_model_arn="arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.amazon.nova-lite-v1:0",
+        generation_model_arn="arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.amazon.nova-2-lite-v1:0",
         chat_rate_limit_per_minute=10,
     )
 
@@ -43,10 +43,23 @@ def bedrock_client():
 
 
 @pytest.fixture
+def llm_client():
+    client = boto3.client(
+        "bedrock-runtime",
+        region_name="eu-west-1",
+        aws_access_key_id="testing",
+        aws_secret_access_key="testing",  # noqa: S106 - credenciales falsas para el Stubber
+    )
+    with Stubber(client) as stubber:
+        yield client, stubber
+        stubber.assert_no_pending_responses()
+
+
+@pytest.fixture
 def make_client(settings, catalog):
-    def _make(settings_override: Settings | None = None, bedrock=None) -> TestClient:
+    def _make(settings_override: Settings | None = None, bedrock=None, llm=None) -> TestClient:
         s = settings_override or settings
-        assistant = Assistant(s, catalog, client=bedrock)
+        assistant = Assistant(s, catalog, client=bedrock, llm_client=llm)
         app = create_app(settings=s, catalog=catalog, assistant=assistant)
         return TestClient(app)
 

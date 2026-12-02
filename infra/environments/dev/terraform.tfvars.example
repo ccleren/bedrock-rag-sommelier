@@ -19,7 +19,7 @@ tf_state_bucket = "envero-sommelier-tfstate-0a1b2c3d"
 
 # Modelos (valores por defecto; verificar con aws bedrock list-inference-profiles).
 # embedding_model_id              = "amazon.titan-embed-text-v2:0"
-# generation_inference_profile_id = "eu.amazon.nova-lite-v1:0"
+# generation_inference_profile_id = "eu.amazon.nova-2-lite-v1:0"
 
 # Quién puede asumir el rol app-runtime (vacío = quien ejecuta Terraform).
 # app_trusted_principal_arns = ["arn:aws:iam::123456789012:role/mi-rol"]

@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     aws_region: str = "eu-west-1"
     knowledge_base_id: str | None = None
     generation_model_arn: str | None = None
-    kb_number_of_results: int = 6
+    kb_number_of_results: int = 5
 
     chat_max_message_chars: int = 500
     chat_rate_limit_per_minute: int = 10

@@ -19,7 +19,7 @@ variable "embedding_model_id" {
 variable "generation_inference_profile_id" {
   description = "Inference profile del modelo de generación (comprobar con `aws bedrock list-inference-profiles`)."
   type        = string
-  default     = "eu.amazon.nova-lite-v1:0"
+  default     = "eu.amazon.nova-2-lite-v1:0"
 }
 
 variable "app_trusted_principal_arns" {

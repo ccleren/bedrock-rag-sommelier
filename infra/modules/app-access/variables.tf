@@ -11,7 +11,7 @@ variable "knowledge_base_arn" {
 variable "inference_profile_id" {
   description = "ID del inference profile del modelo de generación."
   type        = string
-  default     = "eu.amazon.nova-lite-v1:0"
+  default     = "eu.amazon.nova-2-lite-v1:0"
 }
 
 variable "trusted_principal_arns" {
