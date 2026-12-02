@@ -5,6 +5,7 @@ Uso:
     python scripts/validate-kb.py                  # valida y comprueba que los sidecars están al día
     python scripts/validate-kb.py --write-metadata # valida y (re)genera los *.md.metadata.json
     python scripts/validate-kb.py --kb-dir otra/ruta
+    python scripts/validate-kb.py --build-dir DIR  # además, prepara en DIR lo que se sube a S3
 
 Comprueba:
   - front matter YAML presente y bien formado;
@@ -309,6 +310,40 @@ def sync_sidecars(kb_dir: Path, docs: list[Document], write: bool, report: Repor
     return changed
 
 
+def euros(value: float) -> str:
+    return f"{value:.2f}".replace(".", ",") + " €"
+
+
+def render_for_kb(doc: Document) -> str:
+    """Texto que se indexa: sin el YAML y con un resumen en lenguaje natural delante.
+
+    El front matter (colores, listas, fechas) empeora los embeddings; el resumen
+    pone juntos el nombre, el precio y el maridaje, que es lo que se busca.
+    """
+    m = doc.meta
+    if m["doc_type"] == "wine":
+        origin = f"D.O. {m['do']}" + (f" ({m['subzone']})" if m.get("subzone") else "")
+        vintage = f", añada {m['vintage']}" if m.get("vintage") else ""
+        summary = (
+            f"{m['name']} es un vino {m['type']} ({m['aging']}) de {m['winery']}, {origin}, "
+            f"elaborado con {', '.join(m['grapes'])}{vintage}. "
+            f"Precio: {euros(m['price_eur'])} la botella de {m['volume_ml']} ml. "
+            f"Graduación: {str(m['abv']).replace('.', ',')} %. Servicio: {m['serving_temp']}. "
+            f"Estilo: {', '.join(m['style_tags'])}. Marida con: {', '.join(m['pairing_tags'])}."
+        )
+        return f"# {m['name']}\n\n{summary}\n\n{doc.body.strip()}\n"
+    return f"{m['title']}. {m['summary']}\n\n{doc.body.strip()}\n"
+
+
+def build_kb(build_dir: Path, docs: list[Document]) -> None:
+    for doc in docs:
+        folder = doc.path.parent.name
+        target = build_dir / folder / doc.path.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(render_for_kb(doc), encoding="utf-8", newline="\n")
+        sidecar_path(target).write_text(render_sidecar(doc), encoding="utf-8", newline="\n")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -321,6 +356,11 @@ def main(argv: list[str] | None = None) -> int:
         "--write-metadata",
         action="store_true",
         help="genera o actualiza los *.md.metadata.json y borra los huérfanos",
+    )
+    parser.add_argument(
+        "--build-dir",
+        type=Path,
+        help="escribe en esta carpeta la versión que se indexa (sin YAML, con resumen) y sus sidecars",
     )
     args = parser.parse_args(argv)
 
@@ -348,6 +388,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.write_metadata:
         print(f"  Metadatos: {changed} fichero(s) escritos o eliminados.")
+    if args.build_dir:
+        build_kb(args.build_dir, docs)
+        print(f"  Versión para la Knowledge Base en {args.build_dir}")
     return 0
 
 

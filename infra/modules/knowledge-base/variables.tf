@@ -19,15 +19,3 @@ variable "embedding_dimensions" {
   type        = number
   default     = 1024
 }
-
-variable "chunk_max_tokens" {
-  description = "Tamaño máximo de cada chunk en tokens."
-  type        = number
-  default     = 400
-}
-
-variable "chunk_overlap_percentage" {
-  description = "Solapamiento entre chunks consecutivos (%)."
-  type        = number
-  default     = 15
-}

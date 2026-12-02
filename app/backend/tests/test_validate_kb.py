@@ -98,3 +98,18 @@ def test_invalid_aging(validate_kb, tmp_path, capsys):
 
 def test_real_knowledge_base_is_valid(validate_kb):
     assert validate_kb.main([]) == 0
+
+
+def test_build_dir_writes_indexable_version(validate_kb, tmp_path):
+    kb_dir = Path(__file__).resolve().parents[3] / "knowledge-base"
+    build = tmp_path / "build"
+    assert validate_kb.main(["--kb-dir", str(kb_dir), "--build-dir", str(build)]) == 0
+    text = (build / "wines" / "piedramar-2025.md").read_text(encoding="utf-8")
+    assert text.startswith("# Piedramar 2025\n\nPiedramar 2025 es un vino blanco (joven)")
+    assert "Precio: 14,50 € la botella de 750 ml." in text
+    assert "Marida con: marisco, pescado, arroces" in text
+    assert "doc_type:" not in text  # sin front matter YAML
+    sidecar = json.loads((build / "wines" / "piedramar-2025.md.metadata.json").read_text("utf-8"))
+    assert sidecar["metadataAttributes"]["doc_type"] == "wine"
+    guide = (build / "guides" / "maridaje-arroces-y-marisco.md").read_text(encoding="utf-8")
+    assert guide.startswith("Maridaje: arroces y marisco. Qué vino elegir")

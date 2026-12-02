@@ -251,12 +251,10 @@ resource "aws_bedrockagent_data_source" "this" {
   }
 
   vector_ingestion_configuration {
+    # Un documento = un fragmento: las fichas y guías son cortas, y así el nombre
+    # y el precio de un vino nunca quedan separados de su maridaje.
     chunking_configuration {
-      chunking_strategy = "FIXED_SIZE"
-      fixed_size_chunking_configuration {
-        max_tokens         = var.chunk_max_tokens
-        overlap_percentage = var.chunk_overlap_percentage
-      }
+      chunking_strategy = "NONE"
     }
   }
 }

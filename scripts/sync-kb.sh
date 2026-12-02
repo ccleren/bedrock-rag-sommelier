@@ -26,8 +26,12 @@ done
 require_commands aws
 PYTHON="$(find_python)" || die "Falta Python 3.10 o superior (con PyYAML) para validar la base de conocimiento."
 
-step "Validando la base de conocimiento y regenerando los metadatos"
-"$PYTHON" "$REPO_ROOT/scripts/validate-kb.py" --write-metadata
+# Se sube la versión que prepara validate-kb.py --build-dir: sin el YAML y con un
+# resumen en lenguaje natural delante (nombre, precio, maridaje), que mejora la búsqueda.
+step "Validando la base de conocimiento y preparando la versión indexable"
+BUILD_DIR="$(mktemp -d)"
+trap 'rm -rf "$BUILD_DIR"' EXIT
+"$PYTHON" "$REPO_ROOT/scripts/validate-kb.py" --write-metadata --build-dir "$BUILD_DIR"
 
 step "Leyendo la configuración"
 if [[ -z "${KNOWLEDGE_BASE_ID:-}" || -z "${DATA_SOURCE_ID:-}" || -z "${DOCS_BUCKET:-}" ]]; then
@@ -45,7 +49,7 @@ info "Bucket: s3://$DOCS_BUCKET · región: $AWS_REGION"
 
 step "Sincronizando documentos con S3"
 for prefix in wines guides store; do
-  aws s3 sync "$KB_DIR/$prefix/" "s3://$DOCS_BUCKET/$prefix/" \
+  aws s3 sync "$BUILD_DIR/$prefix/" "s3://$DOCS_BUCKET/$prefix/" \
     --delete \
     --exclude "*" \
     --include "*.md" \
