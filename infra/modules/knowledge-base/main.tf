@@ -246,8 +246,7 @@ resource "aws_bedrockagent_data_source" "this" {
   data_source_configuration {
     type = "S3"
     s3_configuration {
-      bucket_arn         = aws_s3_bucket.docs.arn
-      inclusion_prefixes = var.inclusion_prefixes
+      bucket_arn = aws_s3_bucket.docs.arn
     }
   }
 

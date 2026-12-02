@@ -20,12 +20,6 @@ variable "embedding_dimensions" {
   default     = 1024
 }
 
-variable "inclusion_prefixes" {
-  description = "Prefijos del bucket que se indexan."
-  type        = list(string)
-  default     = ["wines/", "guides/", "store/"]
-}
-
 variable "chunk_max_tokens" {
   description = "Tamaño máximo de cada chunk en tokens."
   type        = number
